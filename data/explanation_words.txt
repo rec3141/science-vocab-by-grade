@@ -1,0 +1,25 @@
+# General words used when explaining science (graded by the norms; no grade here).
+# One per line. Added to the merged list so writers and the flagger see them.
+ability absorb according action active activity actually add affect allow amount appear area arrange
+attach attract available avoid balance basic become behave behaviour benefit billion break breakdown
+build burn capture carry case cause centre certain change chemical choose collect combine common
+compare complete complex condition connect consider contain control convert cooperate copy cover
+create cycle damage decay decrease defend depend describe design detect determine develop difference
+different digest direction discover disease dissolve distance divide double drift effect efficient
+electric element energy enough environment equal escape estimate event exact example exchange exist
+expand experiment explain explore expose extra factor feature fill filter float flow form fuel
+function gather gene general grow growth harm heat helpful huge identify important include increase
+individual information inside instead invisible job join kind label layer level link liquid local
+material measure method microscopic million mix model move natural nature needs normal notice
+nutrient observe obtain occur oxygen particle pattern percent physical piece population power predict
+pressure prevent process produce product property protect provide pump quality range rare rate
+reaction recent record recycle reduce region relate release remove repair replace reproduce require
+research resource respond result reverse role rough sample scale scientist separate shape share
+signal similar simple single size solid solve source special spread stable store structure study
+substance supply surface survive system temperature test theory tiny tool total trade transfer
+transform transport type unique unit universe useful value variety various volume waste whole
+# Basic chemistry and lake words
+atom molecule carbon hydrogen oxygen nitrogen phosphorus sulfur sulphur iron calcium sodium salt sugar
+starch fat acid base mineral metal methane ammonia gas liquid solid vapour bubble dissolve mixture
+lake river pond stream shore mud sand sediment bottom surface depth deep shallow freeze thaw ice snow
+winter summer spring sunlight shade algae plankton bloom wetland marsh soil compost

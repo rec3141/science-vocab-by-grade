@@ -1,0 +1,4 @@
+# Downloaded sources: several are copyrighted (labels only may be published) and
+# the norms are ~7 MB of xlsx. Re-create with scripts/fetch_sources.py.
+cache/
+__pycache__/

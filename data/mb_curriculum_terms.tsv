@@ -1,0 +1,317 @@
+term	grade	outcome
+living	0	SCI.K.E.4
+non-living	0	SCI.K.E.4
+alive	0	SCI.K.E.4
+organism	0	SCI.K.E.4
+grow	0	SCI.K.E.4
+breathe	0	SCI.K.E.4
+reproduce	0	SCI.K.E.4
+senses	0	SCI.K.E.4
+stimuli	0	SCI.K.E.4
+matter	0	SCI.K.E.1
+properties	0	SCI.K.E.2
+magnifying glass	0	SCI.K.C.4
+hand lens	0	SCI.K.C.4
+observe	0	SCI.K.C.3
+classify	0	K-1-04
+sort	0	K-1-04
+classification system	0	K-1-04
+seasonal	0	K-1-07
+tree	0	K-1-03
+leaf	0	K-1-04
+Elder	0	SCI.K.A.1
+basic needs	1	SCI.1.E.10
+needs	1	SCI.1.E.10
+energy	1	SCI.1.E.10
+environment	1	SCI.1.E.10
+temperature	1	SCI.1.E.10
+diversity	1	SCI.1.E.11
+extinct	1	SCI.1.E.12
+fossil	1	SCI.1.E.12
+food	1	SCI.1.E.4
+season	1	SCI.1.E.8
+composting	1	SCI.1.C.3
+recycling	1	SCI.1.C.3
+water cycle	2	SCI.2.E.4
+precipitation	2	SCI.2.E.4
+fresh water	2	SCI.2.E.4
+ocean	2	SCI.2.E.4
+groundwater	2	SCI.2.E.4
+weather	2	SCI.2.E.5
+herbivore	2	SCI.2.E.7
+carnivore	2	SCI.2.E.7
+omnivore	2	SCI.2.E.7
+predator	2	SCI.2.E.7
+prey	2	SCI.2.E.7
+chlorophyll	2	SCI.2.E.8
+sunlight	2	SCI.2.E.8
+offspring	2	SCI.2.E.10
+ice	2	SCI.2.E.1
+steam	2	SCI.2.E.1
+solid	2	legacy 2-2
+liquid	2	legacy 2-2
+gas	2	legacy 2-2
+wetland	2	SCI.2.C.1
+pond	2	SCI.2.C.1
+conservation	2	SCI.2.C.1
+pollute	2	2-4-12
+sewage	2	2-4-12
+drinking water	2	2-4-09
+well	2	2-4-09
+thermometer	2	legacy 2 measurement
+life cycle	3	SCI.3.E.13
+excreting	3	SCI.3.E.13
+classification	3	SCI.3.E.14
+data	3	SCI.3.D.2
+observation	3	SCI.3.D.2
+measurement	3	SCI.3.D.2
+hypothesis	3	SCI.3.D.3
+prediction	3	SCI.3.D.3
+technology	3	SCI.3.D.7
+nutrients	3	3-1-04
+adaptation	3	3-1-08
+organic matter	3	3-4-10
+compost	3	3-4-11
+soil	3	legacy 3-4
+force	3	legacy 3-3
+structure	3	legacy 3-2
+millimetre	3	C.2 measurement
+centimetre	3	C.2 measurement
+kilogram	3	C.2 measurement
+litre	3	C.2 measurement
+millilitre	3	C.2 measurement
+fertile	4	SCI.4.E.10
+microbes	4	SCI.4.E.10
+habitat	4	SCI.4.E.13
+adapt	4	SCI.4.E.13
+survive	4	SCI.4.E.13
+ecosystem	4	SCI.4.E.14
+food chain	4	SCI.4.E.14
+food web	4	SCI.4.E.14
+cycling of matter	4	SCI.4.E.14
+reflection	4	SCI.4.E.5
+light	4	SCI.4.E.4
+producer	4	4-1-10
+consumer	4	4-1-10
+scavenger	4	4-1-10
+community	4	4-1-07
+population	4	legacy 4 vocabulary
+traditional knowledge	4	4-1-05
+erosion	4	legacy 4-4
+minerals	4	legacy 4-4
+rocks	4	legacy 4-4
+sound	4	legacy 4-3
+cell	5	SCI.5.E.13
+microscope	5	SCI.5.E.13
+basic unit of life	5	SCI.5.E.13
+waste	5	SCI.5.E.14
+excretion	5	SCI.5.E.14
+cell division	5	SCI.5.E.15
+repair	5	SCI.5.E.15
+reproduction	5	SCI.5.E.15
+specialized cells	5	SCI.5.E.16
+tissue	5	SCI.5.E.17
+organ	5	SCI.5.E.17
+organ system	5	SCI.5.E.17
+climate	5	SCI.5.E.12
+climate change	5	SCI.5.E.12
+mixture	5	SCI.5.E.3
+filtration	5	SCI.5.E.3
+decomposition	5	SCI.5.C.1
+infection	5	5-1-09
+white blood cells	5	5-1-09
+clouds	5	5-4-14
+newton	5	C.2 measurement
+taxonomy	6	SCI.6.E.14
+dichotomous key	6	SCI.6.E.14
+traits	6	SCI.6.E.14
+microfossil	6	SCI.6.E.15
+genetic	6	SCI.6.E.12
+generation	6	SCI.6.E.12
+species	6	SCI.6.E.16
+hybrid	6	SCI.6.E.16
+sexual reproduction	6	SCI.6.E.17
+buoyancy	6	SCI.6.E.3
+density	6	SCI.6.E.3
+SI prefix	6	SCI.6.C.2
+micro	6	SCI.6.C.2
+micrometre	6	SCI.6.C.2
+kingdom	6	6-1-01
+classification key	6	6-1-03
+evidence	6	6-1-05
+moneran	6	6-1-06
+protist	6	6-1-06
+fungi	6	6-1-06
+plants	6	6-1-06
+animals	6	6-1-06
+unaided eye	6	6-1-07
+biodiversity	6	SCI.6.C.1
+telescope	6	SCI.6.C.4
+electricity	6	legacy 6-3
+solar system	6	legacy 6-4
+particle theory	7	SCI.7.E.1
+habitat loss	7	SCI.7.E.23
+photosynthesis	7	SCI.7.E.18
+glucose	7	SCI.7.E.18
+energy transfer	7	SCI.7.E.19
+ecological pyramid	7	SCI.7.E.19
+trophic level	7	SCI.7.E.20
+autotroph	7	SCI.7.E.20
+heterotroph	7	SCI.7.E.20
+decomposer	7	SCI.7.E.20
+competition	7	SCI.7.E.21
+resources	7	SCI.7.E.21
+recycling of nutrients	7	SCI.7.E.22
+polluted water	7	SCI.7.E.23
+bias	7	SCI.7.D.1
+model	7	SCI.7.D.3
+water quality	7	SCI.7.C.3
+contamination	7	SCI.7.C.3
+antibiotic resistance	7	SCI.7.C.3
+joule	7	SCI.7.C.2
+biosphere	7	7-1-01
+abiotic	7	7-1-01
+biotic	7	7-1-01
+ecological succession	7	7-1-01
+cellular respiration	7	7-1-08
+bioaccumulation	7	7-1-11
+micro-organism	7	7-1-12
+wet mount	7	7-1-13
+magnification	7	7-1-13
+specimen	7	7-1-13
+lens	7	7-1-13
+beneficial	7	7-1-14
+harmful	7	7-1-14
+digestion	7	7-1-14
+vaccine	7	7-1-14
+disease	7	7-1-14
+food spoilage	7	7-1-14
+preservation	7	7-1-15
+yogurt	7	7-1-15
+earth's crust	7	legacy 7-4
+cell theory	8	SCI.8.E.18
+unicellular	8	SCI.8.E.21
+multicellular	8	SCI.8.E.21
+organelle	8	SCI.8.E.20
+cytoplasm	8	SCI.8.E.20
+cell membrane	8	SCI.8.E.20
+cell wall	8	SCI.8.E.20
+nucleus	8	SCI.8.E.20
+mitochondria	8	SCI.8.E.20
+chloroplast	8	SCI.8.E.20
+vacuole	8	SCI.8.E.20
+stem cell	8	SCI.8.E.21
+homeostasis	8	SCI.8.E.22
+pH	8	SCI.8.E.22
+osmosis	8	SCI.8.E.22
+diffusion	8	SCI.8.E.22
+selective permeability	8	SCI.8.E.22
+heat capacity	8	SCI.8.E.6
+universal solvent	8	SCI.8.E.6
+watershed	8	SCI.8.E.14
+greenhouse effect	8	SCI.8.E.17
+electromagnetic spectrum	8	SCI.8.E.9
+ultraviolet	8	SCI.8.E.9
+mutation	8	SCI.8.E.9
+antibiotic	8	8-1-16
+electron microscope	8	8-1-04
+convex lens	8	8-2-13
+optics	8	legacy 8-2
+viscosity	8	SCI.8.E.1
+continental divide	8	8-4-07
+floodway	8	8-4-12
+water treatment	8	8-4-15
+settling	8	8-4-15
+chlorination	8	8-4-15
+fluoridation	8	8-4-15
+wastewater	8	8-4-16
+pollutant	8	8-4-17
+fission	9	SCI.9.E.15
+asexual reproduction	9	SCI.9.E.15
+binary fission	9	SCI.9.E.15
+budding	9	SCI.9.E.15
+sporulation	9	SCI.9.E.15
+regeneration	9	SCI.9.E.15
+meiosis	9	SCI.9.E.17
+chromosome	9	SCI.9.E.21
+dominant	9	SCI.9.E.18
+recessive	9	SCI.9.E.18
+haploid	9	SCI.9.E.18
+diploid	9	SCI.9.E.18
+induced mutation	9	SCI.9.E.19
+variation	9	SCI.9.E.20
+selective pressure	9	SCI.9.E.20
+genetic material	9	SCI.9.E.21
+mitosis	9	SCI.9.E.21
+genome	9	SCI.9.E.21
+DNA	9	SCI.9.E.21
+gene	9	SCI.9.E.21
+genotype	9	SCI.9.E.21
+phenotype	9	SCI.9.E.21
+infectious disease	9	SCI.9.E.22
+strain	9	SCI.9.E.22
+single-celled	9	SCI.9.E.23
+fossil record	9	SCI.9.E.24
+natural selection	9	SCI.9.E.25
+artificial selection	9	SCI.9.E.25
+speciation	9	SCI.9.E.26
+common ancestor	9	SCI.9.E.27
+atom	9	SCI.9.E.4
+element	9	SCI.9.E.4
+periodic table	9	SCI.9.E.5
+precision	9	SCI.9.C.2
+accuracy	9	SCI.9.C.2
+uncertainty	9	SCI.9.C.2
+invasive species	9	SCI.9.C.1
+biotechnology	9	S1-1-17
+DNA fingerprinting	9	S1-1-17
+biogeochemical cycle	10	SCI.10.E.20
+carbon cycle	10	SCI.10.E.20
+nitrogen cycle	10	SCI.10.E.20
+phosphorus	10	SCI.10.E.20
+carrying capacity	10	SCI.10.E.20
+eutrophication	10	SCI.10.E.21
+sustainable	10	SCI.10.E.22
+greenhouse gas	10	SCI.10.E.14
+emissions	10	SCI.10.E.14
+ozone layer	10	SCI.10.E.10
+chemical reaction	10	SCI.10.E.1
+ionic compound	10	SCI.10.E.3
+covalent	10	SCI.10.E.3
+nitrate	10	SCI.10.C.1
+phosphate	10	SCI.10.C.1
+correlation	10	SCI.10.D.2
+causation	10	SCI.10.D.2
+theory	10	SCI.10.D.4
+scientific notation	10	SCI.10.C.2
+limiting factor	10	S2-1-04
+introduced species	10	S2-1-07
+sustainability	10	S2-1-09
+permafrost	10	S2-4-08
+ecologist	10	SCI.10.C.5
+membrane transport	11	B11-1-08
+enzyme	11	B11-2-05
+immune system	11	B11-5-04
+allergen	11	B11-5-02
+virus	11	B11-5-02
+polarity	11	C11-4-02
+solubility	11	C11-4-10
+concentration	11	C11-4-13
+parts per million	11	C11-4-13
+mole	11	C11-4-13
+nucleotide	12	B12-2-02
+DNA replication	12	B12-2-03
+RNA	12	B12-2-04
+protein synthesis	12	B12-2-05
+gene pool	12	B12-3-08
+convergent evolution	12	B12-3-12
+genetic diversity	12	B12-4-01
+domain	12	B12-4-05
+Archaea	12	B12-4-05
+Bacteria	12	B12-4-05
+Eukarya	12	B12-4-05
+quadrat	12	B12-5-03
+transect	12	B12-5-03
+acid	12	C12-5
+base	12	C12-5
+electrochemistry	12	C12-6
