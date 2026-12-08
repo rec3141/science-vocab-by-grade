@@ -3,6 +3,8 @@
 A list of 8,335 science words, plus the everyday words used to explain them. Each word has the school grade at which
 a typical student knows it or is taught it, and a band:
 **basic** (K–4), **intermediate** (5–8), **advanced** (9–12) or **beyond** (post-secondary).
+**Explore, filter and download it at https://cryomics.org/science-vocab/** (by level, grade, confidence and more; export CSV, TSV, JSON or a word list).
+
 It was built for [Manitoba Micro](https://github.com/rec3141/manitoba-micro), a K–12 microscope game.
 There it tells the writers, and the chat model that voices the microbes, which words fit each level, and it flags
 words that are too hard. It works for any K–12 science writing.
@@ -15,6 +17,7 @@ words that are too hard. It works for any K–12 science writing.
 | `data/curated_terms.tsv` | 100 microbiology and genome words that no graded source covers, with our grade judgement and a kid-friendly definition |
 | `data/explanation_words.txt` | general words used when explaining (process, produce, energy, …) and basic chemistry and lake words |
 | `scripts/` | stdlib Python 3 build scripts; `vocab_lookup.py` flags words that are too hard for a band |
+| `web/index.html` | the explorer page (static, no dependencies); `scripts/deploy_explorer.sh` publishes it with the current list |
 
 ```sh
 python3 -I scripts/vocab_lookup.py intermediate "My rhodopsin pumps protons."

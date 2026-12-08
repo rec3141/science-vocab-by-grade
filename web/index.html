@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Science Vocabulary by Grade: explorer and download</title>
+<meta name="description" content="Explore and download 8,335 science words with the school grade at which students know or are taught them (K–12). Filter by level, grade, confidence and more.">
+<style>
+  :root {
+    --ink: #1d2433; --muted: #5d6677; --line: #e3e6ec; --bg: #f7f8fb; --card: #fff; --accent: #2f6fdf;
+    --basic: #2e9e6a; --intermediate: #2f6fdf; --advanced: #8a4fd6; --beyond: #8a8f9b;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  a { color: var(--accent); }
+  header { background: var(--card); border-bottom: 1px solid var(--line); }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+  header .wrap { padding-top: 22px; padding-bottom: 18px; }
+  h1 { margin: 0 0 4px; font-size: 1.6rem; letter-spacing: -0.01em; }
+  .sub { margin: 0; color: var(--muted); max-width: 70ch; }
+  main.wrap > * { min-width: 0; }
+  main.wrap { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 22px; padding-top: 22px; padding-bottom: 40px; }
+  @media (max-width: 860px) { main.wrap { grid-template-columns: 1fr; } }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+  aside .panel { position: sticky; top: 16px; }
+  @media (max-width: 860px) { aside .panel { position: static; } }
+  fieldset { border: 0; margin: 0 0 16px; padding: 0; min-width: 0; min-inline-size: 0; }
+  legend, .label { font-weight: 650; font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 6px; padding: 0; }
+  input[type=search] { width: 100%; font: inherit; padding: 9px 11px; border: 1px solid #cdd2db; border-radius: 8px; }
+  input[type=search]:focus, select:focus, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font: inherit; font-size: .9rem; border: 1.5px solid var(--c, #cdd2db); color: var(--c, var(--ink)); background: #fff; border-radius: 999px; padding: 4px 11px; cursor: pointer; min-height: 34px; }
+  .chip[aria-pressed=true] { background: var(--c, var(--accent)); color: #fff; }
+  .chip small { opacity: .8; font-size: .78rem; }
+  .range { display: flex; align-items: center; gap: 8px; }
+  .range select { flex: 1; min-width: 0; font: inherit; padding: 6px 8px; border: 1px solid #cdd2db; border-radius: 8px; background: #fff; }
+  label.check { display: flex; gap: 8px; align-items: flex-start; font-size: .95rem; margin: 4px 0; cursor: pointer; }
+  label.check input { margin-top: 4px; }
+  .hint { font-size: .82rem; color: var(--muted); margin: 4px 0 0; }
+  button.link { background: none; border: 0; color: var(--accent); font: inherit; cursor: pointer; padding: 0; }
+  .hist { display: grid; grid-template-columns: repeat(14, 1fr); gap: 4px; align-items: end; height: 110px; margin: 4px 0 2px; }
+  .hist button { border: 0; padding: 0; background: none; cursor: pointer; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; }
+  .hist .bar { background: var(--c); border-radius: 4px 4px 0 0; min-height: 2px; opacity: .9; transition: height .2s; }
+  .hist button.off .bar { opacity: .2; }
+  .hist button:hover .bar { opacity: 1; }
+  .histx { display: grid; grid-template-columns: repeat(14, 1fr); gap: 4px; font-size: .75rem; color: var(--muted); text-align: center; }
+  .bar-n { font-size: .68rem; color: var(--muted); text-align: center; line-height: 1.2; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin: 0 0 12px; }
+  .count { font-size: 1.05rem; }
+  .count b { font-size: 1.25rem; }
+  .exports { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .btn { font: inherit; font-size: .9rem; border: 1px solid #cdd2db; background: #fff; border-radius: 8px; padding: 6px 11px; cursor: pointer; min-height: 36px; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn:hover { border-color: var(--accent); }
+  select.btn { padding-right: 6px; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); }
+  .tablebox { border: 1px solid var(--line); border-radius: var(--radius); overflow-x: auto; }
+  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); background: #fafbfd; cursor: pointer; user-select: none; white-space: nowrap; }
+  th[aria-sort=ascending]::after { content: " ▲"; } th[aria-sort=descending]::after { content: " ▼"; }
+  td.term { font-weight: 600; }
+  td.def { color: #39404d; font-size: .93rem; }
+  td.def .src { color: var(--muted); font-size: .75rem; margin-left: 4px; }
+  .lvl { display: inline-block; font-size: .78rem; font-weight: 600; padding: 1px 8px; border-radius: 999px; color: #fff; background: var(--c); white-space: nowrap; }
+  .grade { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .conf { font-size: .8rem; color: var(--muted); }
+  .conf i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; background: #c9ced8; }
+  .conf.high i { background: #2e9e6a; } .conf.medium i { background: #e2a72e; }
+  details.ev summary { cursor: pointer; color: var(--muted); font-size: .8rem; list-style: none; }
+  details.ev summary::-webkit-details-marker { display: none; }
+  details.ev[open] summary { color: var(--ink); }
+  .evbox { font-size: .82rem; color: var(--muted); margin-top: 4px; line-height: 1.45; }
+  @media (max-width: 640px) {
+    th.c-ev, td.c-ev, th.c-conf, td.c-conf { display: none; }
+    th, td { padding: 8px; }
+    .wrap { padding: 0 12px; }
+    .exports { width: 100%; }
+    .bar-n { display: none; }
+  }
+  .more { display: block; margin: 14px auto 0; }
+  .empty { padding: 30px; text-align: center; color: var(--muted); }
+  footer { color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); background: var(--card); }
+  footer .wrap { padding-top: 18px; padding-bottom: 26px; }
+  footer p { max-width: 90ch; margin: 6px 0; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 8px 14px; border-radius: 8px; font-size: .9rem; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .toast.on { opacity: 1; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Science Vocabulary by Grade</h1>
+    <p class="sub">8,335 science words, plus the everyday words used to explain them. Each word has the school grade at which a typical
+      student knows it or is taught it, based on vocabulary tests, word-learning norms and Canadian and US curricula.
+      Filter it, then download exactly the list you need.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <aside>
+    <div class="panel" role="search">
+      <fieldset>
+        <legend><label for="q">Search</label></legend>
+        <input id="q" type="search" placeholder="e.g. photosynthesis, cell, energy" autocomplete="off">
+        <label class="check"><input type="checkbox" id="qdef"> also search definitions</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Level</legend>
+        <div class="chips" id="levels"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Grade range</legend>
+        <div class="range">
+          <select id="gmin" aria-label="Lowest grade"></select><span>to</span><select id="gmax" aria-label="Highest grade"></select>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Confidence</legend>
+        <div class="chips" id="confs"></div>
+        <p class="hint"><b>High</b>: three or more sources agree, including a test. <b>Low</b>: one source or a textbook-only term.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Only words that…</legend>
+        <label class="check"><input type="checkbox" id="fdef"> have a short definition</label>
+        <label class="check"><input type="checkbox" id="fsci"> were tested in their science meaning</label>
+        <label class="check"><input type="checkbox" id="fexp"> are everyday explaining words (process, energy…)</label>
+        <label class="check"><input type="checkbox" id="fmulti"> are multi-word terms</label>
+      </fieldset>
+
+      <button class="link" id="reset">Reset all filters</button>
+    </div>
+  </aside>
+
+  <section aria-label="Results">
+    <div class="panel" style="margin-bottom:16px">
+      <div class="label">Words per grade <span style="text-transform:none;font-weight:400">(click a bar to pick that grade)</span></div>
+      <div class="hist" id="hist"></div>
+      <div class="histx" id="histx"></div>
+    </div>
+
+    <div class="toolbar">
+      <div class="count" aria-live="polite"><b id="n">…</b> <span id="nlabel">words</span></div>
+      <div class="exports">
+        <label class="sr" for="cols">Columns to export</label>
+        <select id="cols" class="btn" title="Columns to export">
+          <option value="basic">Term, grade, level</option>
+          <option value="def">+ definitions</option>
+          <option value="all">All columns</option>
+        </select>
+        <button class="btn primary" data-fmt="csv">⬇ CSV</button>
+        <button class="btn" data-fmt="tsv">TSV</button>
+        <button class="btn" data-fmt="json">JSON</button>
+        <button class="btn" data-fmt="txt">Word list</button>
+        <button class="btn" id="copy">Copy words</button>
+      </div>
+    </div>
+
+    <div class="tablebox">
+      <table>
+        <thead><tr>
+          <th data-sort="term">Term</th>
+          <th data-sort="grade" aria-sort="ascending">Grade</th>
+          <th data-sort="band">Level</th>
+          <th data-sort="conf" class="c-conf">Confidence</th>
+          <th data-sort="def">Definition</th>
+          <th class="c-ev" style="cursor:default">Evidence</th>
+        </tr></thead>
+        <tbody id="rows"><tr><td colspan="6" class="empty">Loading the list…</td></tr></tbody>
+      </table>
+    </div>
+    <button class="btn more" id="more" hidden>Show more</button>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>How grades are set.</b> Each word's grade is the median of up to four kinds of evidence: the grade at which two thirds of
+      pupils knew it on vocabulary tests (Living Word Vocabulary, via Brysbaert &amp; Biemiller 2017), adult age-of-acquisition ratings
+      (Kuperman et al. 2012), the grade at which curricula first teach it, and Marzano's grade bands. "Beyond" (13+) words are
+      mostly college textbook terms with little other evidence. Definitions are short glosses from the test data, OpenStax or our
+      own, and give one meaning only: check them before using them with students.
+      <a href="https://github.com/rec3141/science-vocab-by-grade#readme">Full method and sources</a>.</p>
+    <p><b>Licence.</b> The data are <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>: free to use, share and
+      adapt for non-commercial purposes, with credit, under the same licence. Please cite <i>Science Vocabulary by Grade</i>
+      (github.com/rec3141/science-vocab-by-grade), Brysbaert &amp; Biemiller (2017) and Kuperman et al. (2012).
+      Built for <a href="/manitoba-micro/">Manitoba Micro</a>.</p>
+    <p id="version"></p>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+  'use strict';
+  const BANDS = [
+    { id: 'basic', name: 'Basic', grades: 'K–4', c: 'var(--basic)', lo: 0, hi: 4 },
+    { id: 'intermediate', name: 'Intermediate', grades: '5–8', c: 'var(--intermediate)', lo: 5, hi: 8 },
+    { id: 'advanced', name: 'Advanced', grades: '9–12', c: 'var(--advanced)', lo: 9, hi: 12 },
+    { id: 'beyond', name: 'Beyond', grades: '13+', c: 'var(--beyond)', lo: 13, hi: 13 }];
+  const BAND = Object.fromEntries(BANDS.map(b => [b.id, b]));
+  const CONFS = [{ id: 'high', name: 'High' }, { id: 'medium', name: 'Medium' }, { id: 'low', name: 'Low' }];
+  const gname = g => g === 0 ? 'K' : g >= 13 ? '13+' : String(g);
+  const bandOf = g => BANDS.find(b => g >= b.lo && g <= b.hi);
+  const $ = id => document.getElementById(id);
+  const PAGE = 150;
+  let DATA = [], COLS = [], view = [], shown = PAGE;
+  const st = { q: '', qdef: false, levels: new Set(), gmin: 0, gmax: 13, confs: new Set(), def: false, sci: false, exp: false, multi: false, sort: 'grade', dir: 1 };
+
+  // ---- CSV (RFC 4180) ----
+  function parseCSV(text) {
+    const rows = []; let row = [], f = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (q) {
+        if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c;
+      } else if (c === '"') q = true;
+      else if (c === ',') { row.push(f); f = ''; }
+      else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
+      else f += c;
+    }
+    if (f || row.length) { row.push(f); rows.push(row); }
+    return rows;
+  }
+  const csvCell = v => /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+
+  // ---- controls ----
+  function chips(el, items, set, label) {
+    el.innerHTML = '';
+    for (const it of items) {
+      const b = document.createElement('button');
+      b.className = 'chip'; b.type = 'button'; b.dataset.id = it.id;
+      if (it.c) b.style.setProperty('--c', it.c);
+      b.innerHTML = label(it); b.setAttribute('aria-pressed', set.has(it.id));
+      b.onclick = () => { set.has(it.id) ? set.delete(it.id) : set.add(it.id); b.setAttribute('aria-pressed', set.has(it.id)); update(); };
+      el.appendChild(b);
+    }
+  }
+  function syncControls() {
+    $('q').value = st.q; $('qdef').checked = st.qdef;
+    $('gmin').value = st.gmin; $('gmax').value = st.gmax;
+    $('fdef').checked = st.def; $('fsci').checked = st.sci; $('fexp').checked = st.exp; $('fmulti').checked = st.multi;
+    document.querySelectorAll('#levels .chip').forEach(b => b.setAttribute('aria-pressed', st.levels.has(b.dataset.id)));
+    document.querySelectorAll('#confs .chip').forEach(b => b.setAttribute('aria-pressed', st.confs.has(b.dataset.id)));
+  }
+  function setup() {
+    chips($('levels'), BANDS, st.levels, b => `${b.name} <small>${b.grades}</small>`);
+    chips($('confs'), CONFS, st.confs, c => c.name);
+    for (const id of ['gmin', 'gmax']) {
+      $(id).innerHTML = Array.from({ length: 14 }, (_, g) => `<option value="${g}">${g === 0 ? 'K' : g >= 13 ? '13+' : 'Grade ' + g}</option>`).join('');
+      $(id).onchange = () => { st[id] = +$(id).value; if (st.gmin > st.gmax) { if (id === 'gmin') st.gmax = st.gmin; else st.gmin = st.gmax; } syncControls(); update(); };
+    }
+    let t; $('q').oninput = () => { clearTimeout(t); t = setTimeout(() => { st.q = $('q').value.trim(); update(); }, 120); };
+    $('qdef').onchange = () => { st.qdef = $('qdef').checked; update(); };
+    for (const [id, k] of [['fdef', 'def'], ['fsci', 'sci'], ['fexp', 'exp'], ['fmulti', 'multi']]) $(id).onchange = () => { st[k] = $(id).checked; update(); };
+    $('reset').onclick = () => { Object.assign(st, { q: '', qdef: false, gmin: 0, gmax: 13, def: false, sci: false, exp: false, multi: false }); st.levels.clear(); st.confs.clear(); syncControls(); update(); };
+    document.querySelectorAll('th[data-sort]').forEach(th => th.onclick = () => {
+      const k = th.dataset.sort; st.dir = st.sort === k ? -st.dir : 1; st.sort = k; update();
+    });
+    $('more').onclick = () => { shown += PAGE * 2; render(); };
+    document.querySelectorAll('[data-fmt]').forEach(b => b.onclick = () => download(b.dataset.fmt));
+    $('copy').onclick = copyWords;
+    // histogram
+    $('hist').innerHTML = Array.from({ length: 14 }, (_, g) =>
+      `<button type="button" data-g="${g}" title=""><span class="bar-n"></span><span class="bar" style="--c:${bandOf(g).c};height:0"></span></button>`).join('');
+    $('histx').innerHTML = Array.from({ length: 14 }, (_, g) => `<span>${gname(g)}</span>`).join('');
+    $('hist').querySelectorAll('button').forEach(b => b.onclick = () => {
+      const g = +b.dataset.g;
+      if (st.gmin === g && st.gmax === g) { st.gmin = 0; st.gmax = 13; } else { st.gmin = st.gmax = g; }
+      syncControls(); update();
+    });
+  }
+
+  // ---- state <-> URL ----
+  function toHash() {
+    const p = new URLSearchParams();
+    if (st.q) p.set('q', st.q); if (st.qdef) p.set('qdef', 1);
+    if (st.levels.size) p.set('level', [...st.levels].join(','));
+    if (st.gmin !== 0) p.set('from', st.gmin); if (st.gmax !== 13) p.set('to', st.gmax);
+    if (st.confs.size) p.set('conf', [...st.confs].join(','));
+    for (const k of ['def', 'sci', 'exp', 'multi']) if (st[k]) p.set(k, 1);
+    if (st.sort !== 'grade' || st.dir !== 1) p.set('sort', (st.dir < 0 ? '-' : '') + st.sort);
+    const h = p.toString(); history.replaceState(null, '', h ? '#' + h : location.pathname + location.search);
+  }
+  function fromHash() {
+    const p = new URLSearchParams(location.hash.slice(1));
+    st.q = p.get('q') || ''; st.qdef = p.has('qdef');
+    st.levels = new Set((p.get('level') || '').split(',').filter(x => BAND[x]));
+    st.confs = new Set((p.get('conf') || '').split(',').filter(x => ['high', 'medium', 'low'].includes(x)));
+    st.gmin = Math.min(13, Math.max(0, +p.get('from') || 0)); st.gmax = p.has('to') ? Math.min(13, Math.max(st.gmin, +p.get('to'))) : 13;
+    for (const k of ['def', 'sci', 'exp', 'multi']) st[k] = p.has(k);
+    const s = p.get('sort') || 'grade'; st.dir = s[0] === '-' ? -1 : 1; st.sort = s.replace('-', '');
+  }
+
+  // ---- filter, sort, render ----
+  const CONF_RANK = { high: 0, medium: 1, low: 2 };
+  function filtered(ignoreGrade) {
+    const q = st.q.toLowerCase();
+    return DATA.filter(r =>
+      (!q || r.lc.includes(q) || (st.qdef && r.definition.toLowerCase().includes(q))) &&
+      (!st.levels.size || st.levels.has(r.band)) &&
+      (ignoreGrade || (r.g >= st.gmin && r.g <= st.gmax)) &&
+      (!st.confs.size || st.confs.has(r.confidence)) &&
+      (!st.def || r.definition) && (!st.sci || r.lwv_science_sense === '1') &&
+      (!st.exp || r.explanation_word === '1') && (!st.multi || r.lc.includes(' ')));
+  }
+  function update() {
+    const pool = filtered(true);
+    view = pool.filter(r => r.g >= st.gmin && r.g <= st.gmax);
+    const q = st.q.toLowerCase();
+    const key = {
+      term: r => r.lc, grade: r => r.g, band: r => r.g, conf: r => CONF_RANK[r.confidence] ?? 3, def: r => r.definition ? 0 : 1
+    }[st.sort] || (r => r.g);
+    view.sort((a, b) => {
+      if (q && st.sort === 'grade') { // exact and prefix matches first when searching
+        const ra = a.lc === q ? 0 : a.lc.startsWith(q) ? 1 : 2, rb = b.lc === q ? 0 : b.lc.startsWith(q) ? 1 : 2;
+        if (ra !== rb) return ra - rb;
+      }
+      const ka = key(a), kb = key(b);
+      return (ka < kb ? -1 : ka > kb ? 1 : a.lc < b.lc ? -1 : a.lc > b.lc ? 1 : 0) * st.dir;
+    });
+    document.querySelectorAll('th[data-sort]').forEach(th => th.setAttribute('aria-sort', th.dataset.sort === st.sort ? (st.dir > 0 ? 'ascending' : 'descending') : 'none'));
+    // histogram reflects every filter except the grade range, so it shows where the choices are
+    const cnt = Array(14).fill(0); pool.forEach(r => cnt[Math.min(13, r.g)]++);
+    const max = Math.max(1, ...cnt);
+    $('hist').querySelectorAll('button').forEach((b, g) => {
+      b.querySelector('.bar').style.height = (cnt[g] ? Math.max(3, 82 * cnt[g] / max) : 0) + 'px';
+      b.querySelector('.bar-n').textContent = cnt[g] ? cnt[g].toLocaleString() : '';
+      b.classList.toggle('off', g < st.gmin || g > st.gmax);
+      b.title = `${g === 0 ? 'Kindergarten' : g >= 13 ? 'Beyond grade 12' : 'Grade ' + g}: ${cnt[g].toLocaleString()} words`;
+    });
+    $('n').textContent = view.length.toLocaleString();
+    $('nlabel').textContent = view.length === 1 ? 'word' : 'words';
+    shown = PAGE; render(); toHash();
+  }
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const SRC = { lwv: 'test gloss', openstax: 'OpenStax', curated: 'ours' };
+  function evidence(r) {
+    const bits = [];
+    if (r.lwv_grade) bits.push(`Vocabulary tests: grade ${gname(+r.lwv_grade)}${r.lwv_science_sense === '1' ? ' (science meaning)' : ''}`);
+    if (r.kuperman_grade) bits.push(`Age-of-acquisition rating: grade ${gname(+r.kuperman_grade)}`);
+    if (r.curriculum_grade) bits.push(`Curricula first teach it: grade ${gname(+r.curriculum_grade)}`);
+    if (r.curated_grade) bits.push(`Our judgement: grade ${gname(+r.curated_grade)}`);
+    if (r.method === 'textbook') bits.push('Only found in college textbooks');
+    bits.push(`${r.n_sources || 0} primary source${r.n_sources === '1' ? '' : 's'}; method: ${r.method}`);
+    return bits.join('<br>');
+  }
+  function render() {
+    const tb = $('rows');
+    if (!view.length) { tb.innerHTML = '<tr><td colspan="6" class="empty">No words match these filters.</td></tr>'; $('more').hidden = true; return; }
+    tb.innerHTML = view.slice(0, shown).map(r => {
+      const b = BAND[r.band] || bandOf(r.g);
+      return `<tr><td class="term">${esc(r.term)}</td><td class="grade">${gname(r.g)}</td>
+        <td><span class="lvl" style="--c:${b.c}">${b.name}</span></td>
+        <td class="c-conf"><span class="conf ${r.confidence}"><i></i>${r.confidence}</span></td>
+        <td class="def">${r.definition ? esc(r.definition) + `<span class="src">${SRC[r.definition_source] || ''}</span>` : ''}</td>
+        <td class="c-ev"><details class="ev"><summary>why ${gname(r.g)}?</summary><div class="evbox">${evidence(r)}</div></details></td></tr>`;
+    }).join('');
+    $('more').hidden = shown >= view.length;
+    $('more').textContent = `Show more (${(view.length - shown).toLocaleString()} left)`;
+  }
+
+  // ---- export ----
+  function exportCols() {
+    const v = $('cols').value;
+    return v === 'basic' ? ['term', 'grade_estimate', 'band'] : v === 'def' ? ['term', 'grade_estimate', 'band', 'confidence', 'definition', 'definition_source'] : COLS;
+  }
+  function fileStem() {
+    const parts = ['science-vocab'];
+    if (st.levels.size) parts.push([...st.levels].join('-'));
+    if (st.gmin !== 0 || st.gmax !== 13) parts.push(st.gmin === st.gmax ? 'grade-' + gname(st.gmin) : `grades-${gname(st.gmin)}-${gname(st.gmax)}`);
+    if (st.q) parts.push(st.q.replace(/[^\w-]+/g, '-').slice(0, 30));
+    return parts.join('_').replace(/\+/g, 'plus');
+  }
+  function download(fmt) {
+    if (!view.length) return toast('Nothing to export: no words match.');
+    const cols = exportCols(); let text, type;
+    if (fmt === 'csv' || fmt === 'tsv') {
+      const sep = fmt === 'csv' ? ',' : '\t', cell = fmt === 'csv' ? csvCell : v => v.replace(/[\t\n\r]/g, ' ');
+      text = [cols.join(sep), ...view.map(r => cols.map(c => cell(r[c] ?? '')).join(sep))].join('\n') + '\n';
+      type = fmt === 'csv' ? 'text/csv' : 'text/tab-separated-values';
+    } else if (fmt === 'json') {
+      text = JSON.stringify({
+        source: 'Science Vocabulary by Grade, https://github.com/rec3141/science-vocab-by-grade', licence: 'CC BY-NC-SA 4.0',
+        filters: Object.fromEntries(new URLSearchParams(location.hash.slice(1))),
+        words: view.map(r => Object.fromEntries(cols.map(c => [c, c === 'grade_estimate' ? r.g : (r[c] ?? '')])))
+      }, null, 1);
+      type = 'application/json';
+    } else { text = view.map(r => r.term).join('\n') + '\n'; type = 'text/plain'; }
+    if (fmt === 'csv') text = '﻿' + text; // so Excel opens UTF-8 correctly
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: type + ';charset=utf-8' }));
+    a.download = `${fileStem()}.${fmt}`; document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    toast(`Downloaded ${view.length.toLocaleString()} words`);
+  }
+  async function copyWords() {
+    if (!view.length) return toast('Nothing to copy.');
+    const text = view.map(r => r.term).join('\n');
+    try { await navigator.clipboard.writeText(text); }
+    catch { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+    toast(`Copied ${view.length.toLocaleString()} words`);
+  }
+  let tt; function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 1800); }
+
+  // ---- load ----
+  setup();
+  fetch('science_vocab_by_grade.csv').then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).then(text => {
+    const rows = parseCSV(text.replace(/^﻿/, '')); COLS = rows.shift();
+    DATA = rows.filter(r => r.length >= COLS.length - 1 && r[0]).map(r => {
+      const o = Object.fromEntries(COLS.map((c, i) => [c, r[i] ?? '']));
+      o.g = Math.min(13, +o.grade_estimate || 0); o.lc = o.term.toLowerCase(); return o;
+    });
+    $('version').textContent = `${DATA.length.toLocaleString()} words loaded.`;
+    fromHash(); syncControls(); update();
+  }).catch(e => { $('rows').innerHTML = `<tr><td colspan="6" class="empty">Could not load the word list (${esc(String(e.message || e))}). <a href="science_vocab_by_grade.csv">Download the CSV directly</a>.</td></tr>`; });
+  addEventListener('hashchange', () => { fromHash(); syncControls(); update(); });
+})();
+</script>
+</body>
+</html>
