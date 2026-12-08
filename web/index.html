@@ -231,14 +231,14 @@
   const csvCell = v => /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
 
   // ---- controls ----
-  function chips(el, items, set, label) {
+  function chips(el, items, key, label) { // key into st: its Set is replaced when the URL is read, so look it up on every click
     el.innerHTML = '';
     for (const it of items) {
       const b = document.createElement('button');
       b.className = 'chip'; b.type = 'button'; b.dataset.id = it.id;
       if (it.c) b.style.setProperty('--c', it.c);
-      b.innerHTML = label(it); b.setAttribute('aria-pressed', set.has(it.id));
-      b.onclick = () => { set.has(it.id) ? set.delete(it.id) : set.add(it.id); b.setAttribute('aria-pressed', set.has(it.id)); update(); };
+      b.innerHTML = label(it); b.setAttribute('aria-pressed', st[key].has(it.id));
+      b.onclick = () => { const set = st[key]; set.has(it.id) ? set.delete(it.id) : set.add(it.id); b.setAttribute('aria-pressed', set.has(it.id)); update(); };
       el.appendChild(b);
     }
   }
@@ -250,8 +250,8 @@
     document.querySelectorAll('#confs .chip').forEach(b => b.setAttribute('aria-pressed', st.confs.has(b.dataset.id)));
   }
   function setup() {
-    chips($('levels'), BANDS, st.levels, b => `${b.name} <small>${b.grades}</small>`);
-    chips($('confs'), CONFS, st.confs, c => c.name);
+    chips($('levels'), BANDS, 'levels', b => `${b.name} <small>${b.grades}</small>`);
+    chips($('confs'), CONFS, 'confs', c => c.name);
     for (const id of ['gmin', 'gmax']) {
       $(id).innerHTML = Array.from({ length: 14 }, (_, g) => `<option value="${g}">${g === 0 ? 'K' : g >= 13 ? '13+' : 'Grade ' + g}</option>`).join('');
       $(id).onchange = () => { st[id] = +$(id).value; if (st.gmin > st.gmax) { if (id === 'gmin') st.gmax = st.gmin; else st.gmin = st.gmax; } syncControls(); update(); };
