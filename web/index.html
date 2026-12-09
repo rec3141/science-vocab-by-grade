@@ -62,7 +62,16 @@
   th[aria-sort=ascending]::after { content: " ▲"; } th[aria-sort=descending]::after { content: " ▼"; }
   td.term { font-weight: 600; }
   td.def { color: #39404d; font-size: .93rem; }
-  td.def .src { color: var(--muted); font-size: .75rem; margin-left: 4px; }
+  td.def { min-width: 10rem; }
+  .src-m { display: block; color: var(--muted); font-size: .75rem; font-weight: 400; margin-top: 4px; }
+  @media (max-width: 1240px) { th.c-conf, td.c-conf { display: none; } th, td { padding: 8px 9px; } }
+  /* narrow tables: evidence boxes and the definition source move under the term */
+  @media (max-width: 1060px) {
+    th.c-ev, td.c-ev, th.c-src, td.c-src { display: none; }
+    td.term .ev-m { display: block; margin-top: 6px; }
+  }
+  td.c-src { color: var(--muted); font-size: .8rem; width: 7rem; }
+  th.c-src { white-space: normal; width: 7rem; }
   .lvl { display: inline-block; font-size: .78rem; font-weight: 600; padding: 1px 8px; border-radius: 999px; color: #fff; background: var(--c); white-space: nowrap; }
   .grade { font-variant-numeric: tabular-nums; font-weight: 600; }
   .conf { font-size: .8rem; color: var(--muted); }
@@ -83,11 +92,14 @@
   .tip b { display: block; font-weight: 650; }
   .tip[hidden] { display: none; }
   @media (max-width: 640px) {
-    th.c-conf, td.c-conf, th.c-lvl, td.c-lvl, th.c-ev, td.c-ev { display: none; }
-    .ev-m { display: flex; margin-top: 6px; }
     .evb { width: 21px; height: 21px; font-size: 11px; }
     .evlegend .evb { width: 16px; height: 16px; }
-    td.def { font-size: .88rem; }
+    td.def { font-size: .88rem; min-width: 0; }
+    table { table-layout: fixed; }
+    th:first-child { width: 42%; } th[data-sort=grade] { width: 4.8rem; }
+    td.term, td.def { overflow-wrap: anywhere; hyphens: auto; }
+    td.term { font-size: .95rem; }
+    th { letter-spacing: 0; }
     th, td { padding: 8px; }
     .wrap { padding: 0 12px; }
     .exports { width: 100%; }
@@ -142,7 +154,6 @@
 
       <fieldset>
         <legend>Only words that…</legend>
-        <label class="check"><input type="checkbox" id="fdef"> have a short definition</label>
         <label class="check"><input type="checkbox" id="fsci"> were tested in their science meaning</label>
         <label class="check"><input type="checkbox" id="fexp"> are everyday explaining words (process, energy…)</label>
         <label class="check"><input type="checkbox" id="fmulti"> are multi-word terms</label>
@@ -181,10 +192,10 @@
       <table>
         <thead><tr>
           <th data-sort="term">Term</th>
-          <th data-sort="grade" aria-sort="ascending">Grade</th>
-          <th data-sort="band" class="c-lvl">Level</th>
+          <th data-sort="grade" aria-sort="ascending" title="Coloured by level: Basic, Intermediate, Advanced, Beyond">Grade</th>
           <th data-sort="conf" class="c-conf">Confidence</th>
           <th data-sort="def">Definition</th>
+          <th data-sort="dsrc" class="c-src">Definition from</th>
           <th class="c-ev" style="cursor:default">Evidence</th>
         </tr></thead>
         <tbody id="rows"><tr><td colspan="6" class="empty">Loading the list…</td></tr></tbody>
@@ -201,8 +212,8 @@
       (Kuperman et al. 2012), the grade at which curricula first teach it, and Marzano's grade bands (which may not be republished,
       so the evidence boxes leave them out). "Beyond" (13+) words are
       mostly college textbook terms with little other evidence. Each definition gives one meaning only. They come from
-      Princeton WordNet, OpenStax glossaries and the Living Word Vocabulary, or we wrote them; the source is shown in small
-      type after each one. Check them before using them with students.
+      Princeton WordNet, OpenStax glossaries and the Living Word Vocabulary, or we wrote them; the "Definition from" column
+      names the source. Check them before using them with students.
       <a href="https://github.com/rec3141/science-vocab-by-grade#readme">Full method and sources</a>.</p>
     <p><b>Licence.</b> The data are <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>: free to use, share and
       adapt for non-commercial purposes, with credit, under the same licence. Please cite <i>Science Vocabulary by Grade</i>
@@ -231,7 +242,7 @@
   const $ = id => document.getElementById(id);
   const PAGE = 150;
   let DATA = [], COLS = [], view = [], shown = PAGE;
-  const st = { q: '', qdef: false, levels: new Set(), gmin: 0, gmax: 13, confs: new Set(), def: false, sci: false, exp: false, multi: false, sort: 'grade', dir: 1 };
+  const st = { q: '', qdef: false, levels: new Set(), gmin: 0, gmax: 13, confs: new Set(), sci: false, exp: false, multi: false, sort: 'grade', dir: 1 };
 
   // ---- CSV (RFC 4180) ----
   function parseCSV(text) {
@@ -265,7 +276,7 @@
   function syncControls() {
     $('q').value = st.q; $('qdef').checked = st.qdef;
     $('gmin').value = st.gmin; $('gmax').value = st.gmax;
-    $('fdef').checked = st.def; $('fsci').checked = st.sci; $('fexp').checked = st.exp; $('fmulti').checked = st.multi;
+    $('fsci').checked = st.sci; $('fexp').checked = st.exp; $('fmulti').checked = st.multi;
     document.querySelectorAll('#levels .chip').forEach(b => b.setAttribute('aria-pressed', st.levels.has(b.dataset.id)));
     document.querySelectorAll('#confs .chip').forEach(b => b.setAttribute('aria-pressed', st.confs.has(b.dataset.id)));
   }
@@ -278,8 +289,8 @@
     }
     let t; $('q').oninput = () => { clearTimeout(t); t = setTimeout(() => { st.q = $('q').value.trim(); update(); }, 120); };
     $('qdef').onchange = () => { st.qdef = $('qdef').checked; update(); };
-    for (const [id, k] of [['fdef', 'def'], ['fsci', 'sci'], ['fexp', 'exp'], ['fmulti', 'multi']]) $(id).onchange = () => { st[k] = $(id).checked; update(); };
-    $('reset').onclick = () => { Object.assign(st, { q: '', qdef: false, gmin: 0, gmax: 13, def: false, sci: false, exp: false, multi: false }); st.levels.clear(); st.confs.clear(); syncControls(); update(); };
+    for (const [id, k] of [['fsci', 'sci'], ['fexp', 'exp'], ['fmulti', 'multi']]) $(id).onchange = () => { st[k] = $(id).checked; update(); };
+    $('reset').onclick = () => { Object.assign(st, { q: '', qdef: false, gmin: 0, gmax: 13, sci: false, exp: false, multi: false }); st.levels.clear(); st.confs.clear(); syncControls(); update(); };
     document.querySelectorAll('th[data-sort]').forEach(th => th.onclick = () => {
       const k = th.dataset.sort; st.dir = st.sort === k ? -st.dir : 1; st.sort = k; update();
     });
@@ -304,7 +315,7 @@
     if (st.levels.size) p.set('level', [...st.levels].join(','));
     if (st.gmin !== 0) p.set('from', st.gmin); if (st.gmax !== 13) p.set('to', st.gmax);
     if (st.confs.size) p.set('conf', [...st.confs].join(','));
-    for (const k of ['def', 'sci', 'exp', 'multi']) if (st[k]) p.set(k, 1);
+    for (const k of ['sci', 'exp', 'multi']) if (st[k]) p.set(k, 1);
     if (st.sort !== 'grade' || st.dir !== 1) p.set('sort', (st.dir < 0 ? '-' : '') + st.sort);
     const h = p.toString(); history.replaceState(null, '', h ? '#' + h : location.pathname + location.search);
   }
@@ -314,7 +325,7 @@
     st.levels = new Set((p.get('level') || '').split(',').filter(x => BAND[x]));
     st.confs = new Set((p.get('conf') || '').split(',').filter(x => ['high', 'medium', 'low'].includes(x)));
     st.gmin = Math.min(13, Math.max(0, +p.get('from') || 0)); st.gmax = p.has('to') ? Math.min(13, Math.max(st.gmin, +p.get('to'))) : 13;
-    for (const k of ['def', 'sci', 'exp', 'multi']) st[k] = p.has(k);
+    for (const k of ['sci', 'exp', 'multi']) st[k] = p.has(k);
     const s = p.get('sort') || 'grade'; st.dir = s[0] === '-' ? -1 : 1; st.sort = s.replace('-', '');
   }
 
@@ -327,7 +338,7 @@
       (!st.levels.size || st.levels.has(r.band)) &&
       (ignoreGrade || (r.g >= st.gmin && r.g <= st.gmax)) &&
       (!st.confs.size || st.confs.has(r.confidence)) &&
-      (!st.def || r.definition) && (!st.sci || r.lwv_science_sense === '1') &&
+      (!st.sci || r.lwv_science_sense === '1') &&
       (!st.exp || r.explanation_word === '1') && (!st.multi || r.lc.includes(' ')));
   }
   function update() {
@@ -335,7 +346,7 @@
     view = pool.filter(r => r.g >= st.gmin && r.g <= st.gmax);
     const q = st.q.toLowerCase();
     const key = {
-      term: r => r.lc, grade: r => r.g, band: r => r.g, conf: r => CONF_RANK[r.confidence] ?? 3, def: r => r.definition ? 0 : 1
+      term: r => r.lc, grade: r => r.g, band: r => r.g, conf: r => CONF_RANK[r.confidence] ?? 3, def: r => r.definition ? 0 : 1, dsrc: r => SRC[r.definition_source] || '~'
     }[st.sort] || (r => r.g);
     view.sort((a, b) => {
       if (q && st.sort === 'grade') { // exact and prefix matches first when searching
@@ -416,10 +427,10 @@
     tb.innerHTML = view.slice(0, shown).map(r => {
       const b = BAND[r.band] || bandOf(r.g);
       const ev = evidence(r);
-      return `<tr><td class="term">${esc(r.term)}<div class="ev-m">${ev}</div></td><td class="grade">${gname(r.g)}</td>
-        <td class="c-lvl"><span class="lvl" style="--c:${b.c}">${b.name}</span></td>
+      return `<tr><td class="term">${esc(r.term)}<div class="ev-m">${ev}${SRC[r.definition_source] ? `<span class="src-m">definition: ${SRC[r.definition_source]}</span>` : ''}</div></td><td class="grade"><span class="lvl" style="--c:${b.c}" title="${b.name} level">${gname(r.g)}</span></td>
         <td class="c-conf"><span class="conf ${r.confidence}"><i></i>${r.confidence}</span></td>
-        <td class="def">${r.definition ? esc(r.definition) + (SRC[r.definition_source] ? `<span class="src" title="Definition from ${SRC[r.definition_source]}">· ${SRC[r.definition_source]}</span>` : '') : ''}</td>
+        <td class="def">${r.definition ? esc(r.definition) : ''}</td>
+        <td class="c-src">${SRC[r.definition_source] || ''}</td>
         <td class="c-ev">${ev}</td></tr>`;
     }).join('');
     $('more').hidden = shown >= view.length;
