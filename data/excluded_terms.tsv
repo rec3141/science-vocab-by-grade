@@ -1,0 +1,559 @@
+# Terms left out of the published list, applied by scripts/build_list.py (matched case-insensitively on the
+# source spelling and on the merged form). reason: heading = a list heading, outcome label or a phrase that
+# just strings words together (nobody looks it up as one term); fragment = a broken, joke or non-English token;
+# name = a person, brand or abbreviated species name; not_science = picked up only because a test meaning
+# mentioned a science keyword (congress = "lawmaking body"); alias = a typo, slash pair or inverted index form,
+# folded into the natural term in use_instead (its grades join that term).
+term	reason	use_instead
+characteristics of rocks	heading	
+daily weather pattern	heading	
+days of the week	heading	
+diversity of life	heading	
+months of the year	heading	
+properties of light	heading	
+requirements for life	heading	
+seasonal weather pattern	heading	
+similarities and differences among organisms	heading	
+conductor of electricity	heading	
+ability to support life	heading	
+apparent movement of the sun	heading	
+apparent movement of the planets	heading	
+apparent movement of the stars	heading	
+beam of light	heading	
+change of direction	heading	
+change of motion	heading	
+change of speed	heading	
+changes in the earth's surface	heading	
+characteristics of air	heading	
+classification of substances	heading	
+composition of matter	heading	
+control of variables	heading	
+cycling of matter	heading	
+forms of energy	heading	
+forms of water	heading	
+gases of the atmosphere	heading	
+history of science	heading	
+measurement of motion	heading	
+ongoing process of science	heading	
+position over time	heading	
+properties of soil	heading	
+properties of sound	heading	
+properties of water	heading	
+survival of organisms	heading	
+basic unit of life	heading	
+public weather report	heading	
+solid, liquid, and gas	heading	
+points of reference	heading	
+tilt of axis	heading	
+air mass circulation	heading	
+alternative explanation of data	heading	
+animal nervous system	heading	
+asteroid movement pattern	heading	
+behavioral change in organisms	heading	
+behavioral response to stimuli	heading	
+characteristics of life	heading	
+chemical properties of substances	heading	
+classification of organisms	heading	
+color of light	heading	
+comet movement pattern	heading	
+concentration of reactants	heading	
+confirmation by observation	heading	
+continuation of species	heading	
+crustal plate movement	heading	
+direction of a force	heading	
+direction of motion	heading	
+displacement of results	heading	
+emergence of life forms	heading	
+ethics in science	heading	
+evaluation of science process	heading	
+evidence from sedimentary rock	heading	
+forms of matter	heading	
+fundamental unit of life	heading	
+greek basic four elements	heading	
+habits of mind	heading	
+interdependence of organisms	heading	
+life form change	heading	
+meteor movement pattern	heading	
+organism system failure	heading	
+plane of application	heading	
+planet surface feature	heading	
+properties of elements	heading	
+recycling of matter	heading	
+recycling of nutrients	heading	
+risk & benefit	heading	
+rock layer movement	heading	
+solar system formation	heading	
+surface area of reactants	heading	
+terms related to forms of energy	heading	
+tolerance of ambiguity	heading	
+unity of life	heading	
+components of blood	heading	
+defense systems, primary	heading	
+defense systems, secondary	heading	
+age of the universe	heading	
+atmospheric cycle/atmospheric change	heading	
+atomic bonding principles	heading	
+break down of food molecules	heading	
+cellular energy conversion	heading	
+cellular waste disposal	heading	
+chemical organization of organisms	heading	
+chemical properties of elements	heading	
+chemical reaction rate	heading	
+composition of the universe	heading	
+criteria for acceptance	heading	
+degree of kinship	heading	
+disclosure of methods & procedures	heading	
+earth's external energy source	heading	
+earth's internal energy source	heading	
+elements of matter	heading	
+elimination of matter & energy	heading	
+energy requirements of living systems	heading	
+equal & opposite force	heading	
+equilibrium of ecosystems	heading	
+evidence for the big bang theory	heading	
+evidence for the expansion of the universe	heading	
+evidence for the unity among organisms	heading	
+flow of energy	heading	
+flow of matter	heading	
+formation of polymers	heading	
+harvesting of resources	heading	
+history of the universe	heading	
+human modification of ecosystems	heading	
+mass to energy conversion	heading	
+method of investigation	heading	
+moving electrical charge	heading	
+new gene combinations	heading	
+organic compound synthesis	heading	
+origin of life	heading	
+origin of the universe	heading	
+properties of reactants	heading	
+properties of waves	heading	
+quantum of energy	heading	
+rate of nuclear decay	heading	
+recombination of chemical elements	heading	
+recombination of genetic material	heading	
+release of energy	heading	
+reproductive value of traits	heading	
+revision of scientific theories	heading	
+rules of evidence	heading	
+selective gene expression	heading	
+spontaneous nuclear reaction	heading	
+storage of genetic information	heading	
+survival value of traits	heading	
+transforming matter and/or energy	heading	
+transport of cell materials	heading	
+transporting matter and/or energy	heading	
+unequal heating of air	heading	
+unequal heating of land masses	heading	
+unequal heating of oceans	heading	
+weight of subatomic particles	heading	
+designated substance regulation	heading	
+single and double displacement	heading	
+activation of b cells	heading	
+activation of cytotoxic t cells	heading	
+dry weight of a culture sample	heading	
+electronic cell counting device	heading	
+elongation in dna replication	heading	
+elongation in transcription	heading	
+elongation of translation	heading	
+initiation of protein synthesis	heading	
+initiation of replication	heading	
+initiation of transcription	heading	
+initiation of translation	heading	
+termination of dna replication	heading	
+termination of transcription	heading	
+termination of translation	heading	
+giant viral species	heading	
+hypothesis of causation	heading	
+memory cell production	heading	
+oral therapy for desensitization	heading	
+periods of disease	heading	
+stages of pathogenesis	heading	
+x-y mechanical stage knob	heading	
+v, d, and j segments	heading	
+variable , diversity , and joining segments	heading	
+hsv-1 and hsv-2	heading	
+automated, cell-counting	heading	
+collagen-specific adhesin ncaa	heading	
+animal feature	heading	
+individual difference	heading	
+liquid water	heading	
+parent/offspring similarity	heading	
+prehistoric animal	heading	
+rock characteristics	heading	
+seasonal change	heading	
+star age	heading	
+star brightness	heading	
+sun's position	heading	
+sun's size	heading	
+earth's gravity	heading	
+earth's material	heading	
+earth's rotation	heading	
+earth's axis	heading	
+earth's orbit	heading	
+earth's surface	heading	
+earth's temperature	heading	
+earth's age	heading	
+earth's atmosphere	heading	
+earth's climate	heading	
+earth's crust	heading	
+earth's layer	heading	
+earth's element	heading	
+earth's formation	heading	
+ocean's layer	heading	
+sun's radiation	heading	
+mining operation	heading	
+season cycle	heading	
+simple system	heading	
+air movement	heading	
+astronomical distance	heading	
+astronomical size	heading	
+beneficial change	heading	
+detrimental change	heading	
+charge attraction	heading	
+charge repulsion	heading	
+data interpretation	heading	
+data presentation	heading	
+environmental condition	heading	
+external cue	heading	
+internal cue	heading	
+force strength	heading	
+glacial movement	heading	
+input component/force	heading	
+output component/ force	heading	
+light absorption	heading	
+light emission	heading	
+light reflection	heading	
+light refraction	heading	
+light transmission	heading	
+light wavelength	heading	
+logical argument	heading	
+mother earth	heading	
+optical device	heading	
+photosynthetic plant	heading	
+physical setting	heading	
+plant product	heading	
+plant root	heading	
+prehistoric environment	heading	
+prehistoric organism	heading	
+question formulation	heading	
+replicable experiment	heading	
+reproducible result	heading	
+resource availability	heading	
+rock breakage	heading	
+rock composition	heading	
+scientific equipment	heading	
+scientific experiment	heading	
+scientific interpretation	heading	
+soil color	heading	
+soil composition	heading	
+water capacity	heading	
+weathered rock	heading	
+wind pattern	heading	
+local environment	heading	
+weather instrument	heading	
+adaptive characteristics	heading	
+atmospheric composition	heading	
+atmospheric layer	heading	
+atomic arrangement	heading	
+cell growth	heading	
+comet impact	heading	
+conflicting interpretation	heading	
+element stability	heading	
+erosion resistance	heading	
+experimental confirmation	heading	
+external feature	heading	
+faulty reasoning	heading	
+food oxidation	heading	
+geologic evidence	heading	
+geologic force	heading	
+geological shift	heading	
+heat emission	heading	
+heat retention	heading	
+hereditary information	heading	
+informed subject	heading	
+life-sustaining function	heading	
+mechanical motion	heading	
+metal reactivity	heading	
+molecular arrangement	heading	
+nonreactive gas	heading	
+particle ring	heading	
+planet composition	heading	
+planet orbit	heading	
+planet size	heading	
+polluted water	heading	
+sediment deposition	heading	
+separation method	heading	
+structural failure	heading	
+structural fatigue	heading	
+sunlight reflection	heading	
+additive theory	heading	
+actual mass	heading	
+anatomical characteristic	heading	
+atomic motion	heading	
+atomic reaction	heading	
+biochemical characteristic	heading	
+carbon atom	heading	
+cell function	heading	
+cellular regulation	heading	
+cellular response	heading	
+charged object	heading	
+dna subunit	heading	
+electron sharing	heading	
+embryo formation	heading	
+empirical standard	heading	
+excitatory molecule	heading	
+inhibitory molecule	heading	
+gene encoding	heading	
+ionic motion	heading	
+metallic surface	heading	
+molecular energy	heading	
+molecular synthesis	heading	
+moving magnet	heading	
+nuclear mass	heading	
+nuclear stability	heading	
+nucleated cell	heading	
+particle emission	heading	
+photosynthesizing organism	heading	
+plate collision	heading	
+relative mass	heading	
+rock sequence	heading	
+shared characteristic	heading	
+star composition	heading	
+star destruction	heading	
+star size	heading	
+star temperature	heading	
+star type	heading	
+stellar energy	heading	
+water wave	heading	
+wave source	heading	
+alternative source	heading	
+gaseous waste	heading	
+liquid waste	heading	
+organic product	heading	
+structural diversity	heading	
+right declination	heading	
+mass–energy transformation	heading	
+change in momentum–impulse theorem	heading	
+pneumatic heat capacity	heading	
+planet/planet name	heading	
+plant/animal	heading	
+technology/technological advancement	heading	
+climactic pattern	heading	
+melting point 32 f/0 c	heading	
+sound d	fragment	
+most likely	fragment	
+the senses	fragment	
+page	fragment	
+toga	fragment	
+f=ma	fragment	
+so-called	fragment	
+grrr	fragment	
+composeoneself	fragment	
+diathermyt	fragment	
+draf	fragment	
+cana	fragment	
+eau	fragment	
+rio	fragment	
+glace	fragment	
+sol	fragment	
+terra	fragment	
+awearying	fragment	
+turducken	fragment	
+louis pasteur	name	
+marie curie	name	
+pierre curie	name	
+albert einstein	name	
+alfred wegener	name	
+antoine lavoisier	name	
+charles darwin	name	
+charles lyell	name	
+enrico fermi	name	
+ernest rutherford	name	
+gregor mendel	name	
+johannes kepler	name	
+john dalton	name	
+lise meitner	name	
+galileo	name	
+copernicus	name	
+ptolemy	name	
+al-razi	name	
+hämmerling	name	
+de duve	name	
+van helmont	name	
+van leeuwenhoek	name	
+ötzi the iceman	name	
+osom trichomonas rapid test	name	
+orion	name	
+pyrex	name	
+hydromatic	name	
+b. anthracis	name	
+b. hermsii	name	
+b. recurrentis	name	
+c. difficile	name	
+c. perfringens	name	
+c. tritaeniorhynchus	name	
+e. coli	name	
+h. influenzae	name	
+r. rickettsii	name	
+congress	not_science	
+parliament	not_science	
+reichstag	not_science	
+luftwaffe	not_science	
+squadron	not_science	
+doolie	not_science	
+airman	not_science	
+athenaeum	not_science	
+diva	not_science	
+harmonium	not_science	
+melodeon	not_science	
+organist	not_science	
+pentameter	not_science	
+jigger	not_science	
+fifth	not_science	
+lager	not_science	
+gruyere	not_science	
+sukiyaki	not_science	
+spumoni	not_science	
+haggis	not_science	
+pastrami	not_science	
+hotel	not_science	
+apartment	not_science	
+dungeon	not_science	
+sweatbox	not_science	
+vampire	not_science	
+unicorn	not_science	
+dragon	not_science	
+merman	not_science	
+nymph	not_science	
+gargoyle	not_science	
+transmigration	not_science	
+reincarnate	not_science	
+astrologer	not_science	
+needlewoman	not_science	
+costermonger	not_science	
+commissariat	not_science	
+piracy	not_science	
+seafight	not_science	
+howitzer	not_science	
+carbine	not_science	
+gunnery	not_science	
+gunned	not_science	
+debonair	not_science	
+naivete	not_science	
+clemency	not_science	
+smirch	not_science	
+bimetallism	not_science	
+tenancy	not_science	
+strained	not_science	
+unaffected	not_science	
+day time	alias	daytime
+night time	alias	nighttime
+door knob	alias	doorknob
+durable/ durability	alias	durability
+flexible/ flexibility	alias	flexibility
+magnetif force	alias	magnetic force
+wheel barrow	alias	wheelbarrow
+land form	alias	landform
+ocean's current	alias	ocean current
+moon's orbit	alias	lunar orbit
+moon's phase	alias	moon phase
+rain guage	alias	rain gauge
+transparent/ transparency	alias	transparency
+vibration/ vibrate	alias	vibration
+forces, balanced	alias	balanced force
+lever, first-class	alias	first-class lever
+lever, second-class	alias	second-class lever
+lever, third-class	alias	third-class lever
+planets, outer	alias	outer planet
+revolution/ revolve	alias	revolution
+satellite, communication	alias	communication satellite
+cell membrade	alias	cell membrane
+consumer, primary	alias	primary consumer
+consumer, secondary	alias	secondary consumer
+consumer, tertiary	alias	tertiary consumer
+extinct/ extinction	alias	extinction
+nuclear power/reaction	alias	nuclear power
+ocean crust	alias	oceanic crust
+surface run-off	alias	surface runoff
+permeability, selective	alias	selective permeability
+polar ice-cap	alias	polar ice cap
+abiotic/abiotic component	alias	abiotic
+acid/base reaction	alias	acid-base reaction
+contaminants, contamination	alias	contamination
+sampling size	alias	sample size
+cells, specialized	alias	specialized cell
+tissues, specialized	alias	specialized tissue
+friction, coefficients of	alias	coefficient of friction
+friction, kinetic	alias	kinetic friction
+friction, static	alias	static friction
+inertial frames of reference	alias	inertial frame of reference
+non-inertial frames of reference	alias	non-inertial frame of reference
+states of matter	alias	state of matter
+satellite, remote sensing	alias	remote sensing
+non-renewable resource/ energy	alias	nonrenewable resource
+microogranism	alias	microorganism
+liquifaction	alias	liquefaction
+chemiluscent	alias	chemiluminescent
+detrivores	alias	detritivore
+citricacid	alias	citric acid
+nitricacid	alias	nitric acid
+gastricjuices	alias	gastric juice
+magnify/magnifier	alias	magnifier
+science/scientist	alias	science
+conductor/conduction	alias	conductor
+insulator/insulation	alias	insulator
+azidothymidine/zidovudine	alias	zidovudine
+lever, first class	alias	first-class lever
+altitude azimuth	heading	
+positive single-strand	heading	
+vaginal ph	heading	
+dna molecule	heading	
+staining pattern	heading	
+internal structure	heading	
+specialized organ	heading	
+anti-parasitic defense	heading	
+dna structure	heading	
+protein structure	heading	
+human genetics	heading	
+conventional source	heading	
+eukaryotic membrane	heading	
+membrane envelope	heading	
+free protein antigen	heading	
+algal chloroplasts	heading	
+bacteriophage preparation	heading	
+phototrophic eukaryotes	heading	
+antibody production	heading	
+study participant	heading	
+physiological change	heading	
+repetitive epitope unit	heading	
+bsl-3 microbe	heading	
+behavior pattern	heading	
+chemical product	heading	
+atomic configuration	heading	
+coverings	heading	
+hepatitisviruses	fragment	
+cross-cutting	fragment	
+tatter	fragment	
+supersensory	fragment	
+virulence factor b	fragment	
+cca amino acid binding end	fragment	
+a2b5 toxin	fragment	
+balopticon	name	
+silex	name	
+aquarius	name	
+botox	name	
+hydrochloric	alias	hydrochloric acid
+sulfuric	alias	sulfuric acid
+carbolic	alias	carbolic acid
+olsetamivir	alias	oseltamivir
+earth material	heading	
+archaeal membrane	heading	
+foreign epitopes	heading	
+safe initiative	name	
+p2 protein	fragment	
+pi-1 pili	fragment	
+pi-1 pilin	fragment	
+target mimicry	fragment	
+orfloxacin	alias	norfloxacin
+gun	not_science	

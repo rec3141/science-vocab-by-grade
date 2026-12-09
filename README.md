@@ -1,6 +1,6 @@
 # Science vocabulary by grade
 
-A list of 8,335 science words, plus the everyday words used to explain them. Each word has the school grade at which
+A list of 7,725 science words, plus the everyday words used to explain them. Each word has the school grade at which
 a typical student knows it or is taught it, and a band:
 **basic** (K–4), **intermediate** (5–8), **advanced** (9–12) or **beyond** (post-secondary).
 **Explore, filter and download it at https://cryomics.org/science-vocab/** (by level, grade, confidence and more; export CSV, TSV, JSON or a word list).
@@ -11,11 +11,13 @@ words that are too hard. It works for any K–12 science writing.
 
 | file | what it is |
 |---|---|
-| `science_vocab_by_grade.csv` | **the list**: term, grade estimate (K = 0 … 12, 13 = post-secondary), band, confidence, how it was graded, the norm grades it rests on, and short definitions where an open source has one |
+| `science_vocab_by_grade.csv` | **the list**: term, grade estimate (K = 0 … 12, 13 = post-secondary), band, confidence, how it was graded, the evidence it rests on, and a short definition with its source |
 | `general_word_grades.tsv` | a grade for any of 58,348 English word forms, from the two open norm datasets; use it as a fallback for everyday words |
 | `data/mb_curriculum_terms.tsv` | 316 terms with the grade at which Manitoba's science curriculum introduces them |
 | `data/curated_terms.tsv` | 100 microbiology and genome words that no graded source covers, with our grade judgement and a kid-friendly definition |
 | `data/explanation_words.txt` | general words used when explaining (process, produce, energy, …) and basic chemistry and lake words |
+| `data/written_definitions.tsv` | about 3,250 short definitions we wrote: for terms no open source defines, and to replace source glosses that had the wrong sense or were wrong |
+| `data/excluded_terms.tsv` | 489 terms left out of the list (list headings, word strings such as *animal feature*, fragments, names) and 63 typos and slash or inverted forms folded into their natural term, each with its reason |
 | `scripts/` | stdlib Python 3 build scripts; `vocab_lookup.py` flags words that are too hard for a band |
 | `web/index.html` | the explorer page (static, no dependencies); `scripts/deploy_explorer.sh` publishes it with the current list |
 
@@ -29,18 +31,21 @@ python3 -I scripts/vocab_lookup.py intermediate "My rhodopsin pumps protons."
 
 The grades combine openly licensed testing and rating norms with several copyrighted expert lists: curriculum
 sheets, Marzano's academic vocabulary, state glossaries, and the Academic and Science Word Lists. The CSV carries
-only our **derived** grade estimate and band for each term, plus the open norm grades (`lwv_grade`, `kuperman_grade`)
-and the median curriculum grade. It doesn't carry the per-source grades or list memberships from the copyrighted
+only our **derived** grade estimate and band for each term, plus the open norm values (`lwv_grade`, `kuperman_aoa`,
+`kuperman_grade`), the median curriculum grade, our curated grade and whether an OpenStax textbook uses the term (`in_openstax`). It doesn't carry the per-source grades or list memberships from the copyrighted
 lists. Those sources are cited below and re-downloaded by `scripts/fetch_sources.py` into `cache/`, which is
 git-ignored. A full local table with every source's column is written to `cache/science_vocab_by_grade_full.csv`.
 
 The data adapt CC BY-NC-SA 4.0 material: the Brysbaert & Biemiller test-based norms, Kuperman et al.'s
 age-of-acquisition ratings, and the OpenStax glossary definitions. So the data files here are released under
-**CC BY-NC-SA 4.0**. The code in `scripts/` is MIT-licensed. See `LICENSE`.
+**CC BY-NC-SA 4.0**. Definitions marked `wordnet` are glosses from Princeton WordNet 3.1 (© 2011 Princeton
+University), whose permissive licence asks only that its notice travel with copies; `LICENSE` carries it.
+The code in `scripts/` is MIT-licensed. See `LICENSE`.
 
 **Cite:** Brysbaert, M. & Biemiller, A. (2017) *Behav Res Methods* 49:1520–1523; Kuperman, V., Stadthagen-Gonzalez, H.
 & Brysbaert, M. (2012) *Behav Res Methods* 44:978–990; Montgomerie, A. (2016) "Do kids know that word?" (science
-vocabulary by grade sheet); plus the sources in the table below.
+vocabulary by grade sheet); Princeton University (2010) "About WordNet", https://wordnet.princeton.edu; plus the
+sources in the table below.
 
 ## Bands and grades
 
@@ -51,11 +56,14 @@ Size of the merged list:
 
 | band | terms | high confidence | medium | low |
 |---|---:|---:|---:|---:|
-| basic (K–4) | 1,633 | 208 | 1,080 | 345 |
-| intermediate (5–8) | 1,630 | 108 | 928 | 594 |
-| advanced (9–12) | 1,927 | 74 | 1,107 | 746 |
-| beyond (13) | 3,145 | 12 | 86 | 3,047 |
-| **total** | **8,335** | 402 | 3,201 | 4,732 |
+| basic (K–4) | 1,501 | 213 | 1,070 | 218 |
+| intermediate (5–8) | 1,490 | 108 | 915 | 467 |
+| advanced (9–12) | 1,742 | 76 | 1,057 | 609 |
+| beyond (13) | 2,992 | 12 | 86 | 2,894 |
+| **total** | **7,725** | 409 | 3,128 | 4,188 |
+
+Every term has a definition: 3,256 written by us, 2,824 from the Living Word Vocabulary
+glosses, 870 from WordNet, 675 from OpenStax and 100 curated.
 
 Most "beyond" rows are college-textbook terms (OpenStax) that no K–12 source
 mentions. They are in the list so the flagger can recognise them as too hard.
@@ -80,6 +88,7 @@ for each term, with a citation, and never the list or its text.
 | Wyoming Science Glossary, grades 4 and 8 (2015 assessment), [PDF](https://edu.wyoming.gov/downloads/assessments/2015/science-glossary-grade-8.pdf) | terms used on state science tests | 91 + 65 | Grade 4, Grade 8 | state assessment glossary | no open licence: **labels only** | yes: `wyoming` |
 | **Manitoba curriculum** (renewed K–10 framework 2025; legacy clusters; Senior Years courses), via `docs/curriculum-mb.md` | MB science outcomes | 316 terms we extracted | grade of first appearance | expert (our reading of official outcomes) | facts from Crown documents; our list is our own | yes: `manitoba` (merged with the sheet's MB column) |
 | OpenStax *Concepts of Biology* glossary, [osbooks-biology-bundle](https://github.com/openstax/osbooks-biology-bundle) | intro college biology | 952 terms with definitions | none (we use 13) | textbook authors | openstax.org says CC BY 4.0; the repository's collection file says CC BY-NC-SA 4.0. We follow the stricter one | fallback grade and short definitions |
+| **Princeton WordNet 3.1**, [wordnet.princeton.edu](https://wordnet.princeton.edu/) | general English dictionary database | 117k synsets with glosses | none | lexicographers | WordNet licence: use, copy, modify and distribute for any purpose, keeping the copyright notice | definitions only (`wordnet`), for terms no other open source defines |
 | OpenStax *Microbiology*, [osbooks-microbiology](https://github.com/openstax/osbooks-microbiology) | college microbiology | 4,038 bolded terms (no glossary in the source) | none (we use 13) | textbook authors | as above | fallback grade only |
 | CK-12 middle-school life and earth science | Grades 6–8 | n/a | 6–8 | textbook | CC BY-NC-SA 3.0 | no: no downloadable glossary found |
 | Texas TEKS, North Carolina, Utah SEEd, NGSS | US standards | n/a | per grade | state | varies | no: none publishes a standalone per-grade K–8 vocabulary list. Third-party TEKS lists (e.g. vocabulary.com) are not reusable |
@@ -111,12 +120,22 @@ US expert bands.
 
 1. **Terms.** The list takes every term from the sheet, the Manitoba list,
    Marzano, the district and Wyoming lists, the two OpenStax books, the AWL and
-   SWL headwords, our explanation and curated words, and about 2,400 words whose
+   SWL headwords, our explanation and curated words, and about 2,300 words whose
    test-based meaning is a science or nature sense (meanings mentioning plants,
    animals, cells, water, rock and so on). Names are skipped (capitalised
    glossary entries such as *Margulis*). Terms are joined case-insensitively, and
    regular plurals are folded with the Kuperman lemma column, so *nutrients*
-   becomes *nutrient* but *algae* stays *algae*.
+   becomes *nutrient* but *algae* stays *algae*. A plural after *of*, *and* and
+   similar words is kept (*laws of motion*), and a plural is merged into its
+   singular when both are listed (*balanced forces* → *balanced force*).
+   Terms in `data/excluded_terms.tsv` are left out: curriculum headings and outcome
+   labels (*properties of light*, *days of the week*), phrases that only string
+   generic words together (*animal feature*, *star brightness*, *earth's material*),
+   fragments and typos (*sound d*, *most likely*), people and brands (*marie curie*,
+   *pyrex*), abbreviated species names (*e. coli*), and a few words that came in
+   only because a test meaning mentioned a keyword (*congress*, "lawmaking body").
+   Slash pairs, inverted index forms and typos are folded into the natural term
+   (*lever, first-class* → *first-class lever*, *rain guage* → *rain gauge*).
 2. **Up to four primary grade values per term:**
    - `lwv_grade`: the test-based grade of the word's easiest meaning (14 → 13).
    - `kuperman_grade`: the adult AoA rating mapped onto the test-based grade
@@ -142,26 +161,40 @@ US expert bands.
    - **medium**: 2 or more values within 4 grades, or a test-based value alone.
    - **low**: everything else (wide disagreement, one rating or curriculum
      value only, or a fallback).
-6. **Definitions** (optional) come from three places:
-   - our curated definitions (ours to share);
-   - the test-based file's short meaning glosses, preferring a science sense
+6. **Definitions.** Every term has one, from the first of these that has it
+   (`definition_source` says which):
+   - `curated`: our definitions in `data/curated_terms.tsv`;
+   - `written`: our own short, plain definitions in `data/written_definitions.tsv`,
+     pitched at or below the term's grade. They cover terms no open source defines,
+     and replace source glosses that had the wrong sense (*corn*: "growth on toe"),
+     were wrong (*pluto*: "a large asteroid") or were too quaint to use;
+   - `lwv`: the test-based file's short meaning glosses, preferring a science sense
      (CC BY-NC-SA). The original LWV items are © World Book 1981; they reach us
      through the CC BY-NC-SA release on OSF;
-   - OpenStax *Concepts of Biology* definitions of 15 words or fewer.
+   - `openstax`: the first clause of an OpenStax *Concepts of Biology* glossary entry, if 30 words or fewer;
+   - `wordnet`: the Princeton WordNet 3.1 gloss (first clause, examples removed).
+     `scripts/wordnet.py` reads the term as a noun when WordNet has a noun for it,
+     and takes the first of its six most common senses with a science topic
+     (biology, chemistry, medicine, …), else one from a natural-world category
+     (animal, plant, substance, phenomenon, …), else the most common sense.
 
-   Definitions marked `lwv` are short and sometimes quaint ("the dry-ice gas")
-   and give one sense only. Rewrite them before showing them to students.
+   We read every `lwv`, `openstax` and `wordnet` definition once and rewrote the
+   ones that were wrong. Each still gives one sense only and some are adult-level:
+   check them before showing them to students.
 
-Other columns: one column per source with its raw grade; `awl_sublist` and
-`swl_sublist`; `lwv_science_sense`; `explanation_word`; `n_primary`; `method`.
+Published columns besides the grade: `lwv_grade` (test-based grade), `kuperman_aoa` (rated age of acquisition,
+years) and `kuperman_grade` (its grade), `curriculum_grade`, `curated_grade`, `in_openstax`, `n_sources` (how many
+primary values the grade rests on, Marzano included), `lwv_science_sense`, `explanation_word`, `method`,
+`confidence`, `definition`, `definition_source`. The local full table adds one column per source with its raw grade,
+`awl_sublist` and `swl_sublist`.
 
 **Licence of the outputs.** `science_vocab_by_grade.csv` and
 `general_word_grades.tsv` adapt the CC BY-NC-SA 4.0 norm data, so they are
 released under **CC BY-NC-SA 4.0** (non-commercial use, credit the sources
 above, share alike). The columns from all-rights-reserved lists (the sheet,
 Marzano, the district and Wyoming lists, AWL, SWL) are derived grade labels with
-citations, not copies of those lists. The repository has no LICENSE file, so
-consider adding one that covers this folder.
+citations, not copies of those lists. Definitions from WordNet keep the WordNet
+copyright notice, which `LICENSE` reproduces.
 
 ## Using it
 
@@ -175,7 +208,7 @@ consider adding one that covers this folder.
 
 ```sh
 cd scripts
-python3 -I fetch_sources.py      # downloads into ../cache (about 17 MB; needs pdftotext)
+python3 -I fetch_sources.py      # downloads into ../cache (about 33 MB with WordNet; needs pdftotext)
 python3 -I norms.py              # ../general_word_grades.tsv
 python3 -I build_list.py         # ../science_vocab_by_grade.csv
 ```
@@ -208,7 +241,7 @@ district list) are applied after parsing; they are listed in `FIXES` in `fetch_s
 - **K–1 resolution.** The test data start at Grade 2, so K versus Grade 1
   differences come only from the adult ratings.
 - **Coverage.** Few multi-word terms are in the norms, so they rely on curricula
-  or their component words. About 3,000 OpenStax-only terms default to 13 with
+  or their component words. About 2,800 OpenStax-only terms default to 13 with
   low confidence; a few of these are everyday words. Enzyme, molecule and gene
   names (*xylanase*, *rhamnose*, *nosZ*) are mostly not in any list; `vocab_lookup.py` reports them as ungraded.
 - **Sources we could not use.** We found no machine-readable per-grade lists

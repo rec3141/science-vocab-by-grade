@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Science Vocabulary by Grade: explorer and download</title>
-<meta name="description" content="Explore and download 8,335 science words with the school grade at which students know or are taught them (K–12). Filter by level, grade, confidence and more.">
+<meta name="description" content="Explore and download 7,725 science words with the school grade at which students know or are taught them (K–12). Filter by level, grade, confidence and more.">
 <style>
   :root {
     --ink: #1d2433; --muted: #5d6677; --line: #e3e6ec; --bg: #f7f8fb; --card: #fff; --accent: #2f6fdf;
@@ -68,12 +68,26 @@
   .conf { font-size: .8rem; color: var(--muted); }
   .conf i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; background: #c9ced8; }
   .conf.high i { background: #2e9e6a; } .conf.medium i { background: #e2a72e; }
-  details.ev summary { cursor: pointer; color: var(--muted); font-size: .8rem; list-style: none; }
-  details.ev summary::-webkit-details-marker { display: none; }
-  details.ev[open] summary { color: var(--ink); }
-  .evbox { font-size: .82rem; color: var(--muted); margin-top: 4px; line-height: 1.45; }
+  /* evidence boxes: one per source; filled (in the colour of that source's level) when the source grades the word */
+  .ev { display: inline-flex; gap: 3px; white-space: nowrap; }
+  .ev-m { display: none; }
+  .evb { width: 18px; height: 18px; padding: 0; border-radius: 4px; border: 1.5px solid #c9ced8; background: #fff; color: #aab0bb;
+    font: 700 10px/1 system-ui, sans-serif; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+  .evb.on { background: var(--c); border-color: var(--c); color: #fff; }
+  .evb:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .evb[aria-expanded=true] { box-shadow: 0 0 0 2px var(--ink); }
+  .evlegend { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; font-size: .82rem; color: var(--muted); margin: 0 0 10px; }
+  .evlegend .evb { cursor: default; width: 16px; height: 16px; vertical-align: -3px; margin-right: 4px; }
+  .tip { position: absolute; z-index: 20; max-width: 260px; background: var(--ink); color: #fff; font-size: .82rem; line-height: 1.4;
+    padding: 7px 10px; border-radius: 7px; box-shadow: 0 4px 14px rgba(0,0,0,.18); pointer-events: none; }
+  .tip b { display: block; font-weight: 650; }
+  .tip[hidden] { display: none; }
   @media (max-width: 640px) {
-    th.c-ev, td.c-ev, th.c-conf, td.c-conf { display: none; }
+    th.c-conf, td.c-conf, th.c-lvl, td.c-lvl, th.c-ev, td.c-ev { display: none; }
+    .ev-m { display: flex; margin-top: 6px; }
+    .evb { width: 21px; height: 21px; font-size: 11px; }
+    .evlegend .evb { width: 16px; height: 16px; }
+    td.def { font-size: .88rem; }
     th, td { padding: 8px; }
     .wrap { padding: 0 12px; }
     .exports { width: 100%; }
@@ -93,7 +107,7 @@
 <header>
   <div class="wrap">
     <h1>Science Vocabulary by Grade</h1>
-    <p class="sub">8,335 science words, plus the everyday words used to explain them. Each word has the school grade at which a typical
+    <p class="sub"><span id="total">7,725</span> science words, plus the everyday words used to explain them. Each word has the school grade at which a typical
       student knows it or is taught it, based on vocabulary tests, word-learning norms and Canadian and US curricula.
       Filter it, then download exactly the list you need.</p>
   </div>
@@ -162,12 +176,13 @@
       </div>
     </div>
 
+    <div class="evlegend" id="evlegend" aria-label="Evidence boxes legend"></div>
     <div class="tablebox">
       <table>
         <thead><tr>
           <th data-sort="term">Term</th>
           <th data-sort="grade" aria-sort="ascending">Grade</th>
-          <th data-sort="band">Level</th>
+          <th data-sort="band" class="c-lvl">Level</th>
           <th data-sort="conf" class="c-conf">Confidence</th>
           <th data-sort="def">Definition</th>
           <th class="c-ev" style="cursor:default">Evidence</th>
@@ -183,18 +198,23 @@
   <div class="wrap">
     <p><b>How grades are set.</b> Each word's grade is the median of up to four kinds of evidence: the grade at which two thirds of
       pupils knew it on vocabulary tests (Living Word Vocabulary, via Brysbaert &amp; Biemiller 2017), adult age-of-acquisition ratings
-      (Kuperman et al. 2012), the grade at which curricula first teach it, and Marzano's grade bands. "Beyond" (13+) words are
-      mostly college textbook terms with little other evidence. Definitions are short glosses from the test data, OpenStax or our
-      own, and give one meaning only: check them before using them with students.
+      (Kuperman et al. 2012), the grade at which curricula first teach it, and Marzano's grade bands (which may not be republished,
+      so the evidence boxes leave them out). "Beyond" (13+) words are
+      mostly college textbook terms with little other evidence. Each definition gives one meaning only. They come from
+      Princeton WordNet, OpenStax glossaries and the Living Word Vocabulary, or we wrote them; the source is shown in small
+      type after each one. Check them before using them with students.
       <a href="https://github.com/rec3141/science-vocab-by-grade#readme">Full method and sources</a>.</p>
     <p><b>Licence.</b> The data are <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>: free to use, share and
       adapt for non-commercial purposes, with credit, under the same licence. Please cite <i>Science Vocabulary by Grade</i>
       (github.com/rec3141/science-vocab-by-grade), Brysbaert &amp; Biemiller (2017) and Kuperman et al. (2012).
+      Definitions marked WordNet are from <a href="https://wordnet.princeton.edu/">WordNet 3.1</a>, © 2011 Princeton University,
+      used under the <a href="https://wordnet.princeton.edu/license-and-commercial-use">WordNet licence</a>.
       Built for <a href="/manitoba-micro/">Manitoba Micro</a>.</p>
     <p id="version"></p>
   </div>
 </footer>
 <div class="toast" id="toast" role="status"></div>
+<div class="tip" id="tip" role="tooltip" hidden></div>
 
 <script>
 (() => {
@@ -340,27 +360,67 @@
     shown = PAGE; render(); toHash();
   }
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const SRC = { lwv: 'test gloss', openstax: 'OpenStax', curated: 'ours' };
+  // where each definition comes from, in plain words (shown small after the definition)
+  const SRC = { lwv: 'Living Word Vocabulary', openstax: 'OpenStax', wordnet: 'WordNet', curated: 'our own', written: 'our own' };
+  const gword = g => g === 0 ? 'kindergarten' : g >= 13 ? 'beyond grade 12' : 'grade ' + g;
+  // one box per evidence source: [letter, name, value(row) -> text or '' when the source has nothing, grade(row)]
+  const EV = [
+    ['T', 'Vocabulary tests', r => r.lwv_grade && `known by most pupils in ${+r.lwv_grade >= 13 ? 'college' : 'grade ' + r.lwv_grade} (Living Word Vocabulary tests${r.lwv_science_sense === '1' ? ', a science meaning' : ''})`, r => +r.lwv_grade],
+    ['A', 'Age of acquisition', r => r.kuperman_grade && (r.kuperman_aoa ? `adults say they learned it at age ${(+r.kuperman_aoa).toFixed(1)} → ${gword(+r.kuperman_grade)}` : `→ ${gword(+r.kuperman_grade)}`) + ' (Kuperman ratings)', r => +r.kuperman_grade],
+    ['C', 'Curricula', r => r.curriculum_grade && `first taught in ${gword(+r.curriculum_grade)} (median of Canadian and US curricula)`, r => +r.curriculum_grade],
+    ['J', 'Our judgement', r => r.curated_grade && `${gword(+r.curated_grade)} (our grade for a word no graded source covers)`, r => +r.curated_grade],
+    ['O', 'College textbook', r => r.in_openstax === '1' && 'in an OpenStax college textbook (counts as beyond grade 12 only when nothing else grades it)', () => 13]];
   function evidence(r) {
-    const bits = [];
-    if (r.lwv_grade) bits.push(`Vocabulary tests: grade ${gname(+r.lwv_grade)}${r.lwv_science_sense === '1' ? ' (science meaning)' : ''}`);
-    if (r.kuperman_grade) bits.push(`Age-of-acquisition rating: grade ${gname(+r.kuperman_grade)}`);
-    if (r.curriculum_grade) bits.push(`Curricula first teach it: grade ${gname(+r.curriculum_grade)}`);
-    if (r.curated_grade) bits.push(`Our judgement: grade ${gname(+r.curated_grade)}`);
-    if (r.method === 'textbook') bits.push('Only found in college textbooks');
-    bits.push(`${r.n_sources || 0} primary source${r.n_sources === '1' ? '' : 's'}; method: ${r.method}`);
-    return bits.join('<br>');
+    return '<span class="ev">' + EV.map(([l, name, val, gr], i) => {
+      const v = val(r), on = !!v, c = on ? bandOf(Math.min(13, gr(r))).c : '';
+      const label = `${name}: ${on ? v : 'no data'}`;
+      return `<button type="button" class="evb${on ? ' on' : ''}" data-i="${i}" aria-label="${esc(label)}" aria-expanded="false"${on ? ` style="--c:${c}"` : ''}>${l}</button>`;
+    }).join('') + '</span>';
+  }
+  function legend() {
+    $('evlegend').innerHTML = '<span><b>Evidence</b> (hover or tap a box):</span>' + EV.map(([l, name]) =>
+      `<span><span class="evb on" style="--c:var(--muted)" aria-hidden="true">${l}</span>${name}</span>`).join('') +
+      '<span>Filled = the source grades the word (colour = its level); empty = no data.</span>';
+  }
+  // popover for the evidence boxes: hover/focus shows it, a tap or click pins it, a tap elsewhere or Esc closes it
+  let pinned = null;
+  function showTip(btn) {
+    const tip = $('tip'), [, name] = EV[+btn.dataset.i], text = btn.getAttribute('aria-label').slice(name.length + 2);
+    tip.innerHTML = `<b>${esc(name)}</b>${esc(text)}`; tip.hidden = false;
+    const r = btn.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+    let x = r.left + r.width / 2 - w / 2 + scrollX, y = r.top + scrollY - h - 8;
+    x = Math.max(scrollX + 6, Math.min(x, scrollX + document.documentElement.clientWidth - w - 6));
+    if (r.top - h - 8 < 0) y = r.bottom + scrollY + 8;
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  }
+  function hideTip() { $('tip').hidden = true; if (pinned) pinned.setAttribute('aria-expanded', 'false'); pinned = null; }
+  function setupTips() {
+    const tb = $('rows');
+    tb.addEventListener('mouseover', e => { const b = e.target.closest('.evb'); if (b && !pinned) showTip(b); });
+    tb.addEventListener('mouseout', e => { const b = e.target.closest('.evb'); if (b && !pinned) $('tip').hidden = true; });
+    tb.addEventListener('focusin', e => { const b = e.target.closest('.evb'); if (b && pinned !== b) { hideTip(); showTip(b); } });
+    tb.addEventListener('focusout', e => { if (e.target.closest('.evb') && !pinned) $('tip').hidden = true; });
+    tb.addEventListener('click', e => {
+      const b = e.target.closest('.evb'); if (!b) return;
+      e.stopPropagation();
+      if (pinned === b) { hideTip(); return; }
+      hideTip(); pinned = b; b.setAttribute('aria-expanded', 'true'); showTip(b);
+    });
+    document.addEventListener('click', e => { if (pinned && !e.target.closest('.evb')) hideTip(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') hideTip(); });
+    addEventListener('resize', hideTip);
   }
   function render() {
-    const tb = $('rows');
+    const tb = $('rows'); hideTip();
     if (!view.length) { tb.innerHTML = '<tr><td colspan="6" class="empty">No words match these filters.</td></tr>'; $('more').hidden = true; return; }
     tb.innerHTML = view.slice(0, shown).map(r => {
       const b = BAND[r.band] || bandOf(r.g);
-      return `<tr><td class="term">${esc(r.term)}</td><td class="grade">${gname(r.g)}</td>
-        <td><span class="lvl" style="--c:${b.c}">${b.name}</span></td>
+      const ev = evidence(r);
+      return `<tr><td class="term">${esc(r.term)}<div class="ev-m">${ev}</div></td><td class="grade">${gname(r.g)}</td>
+        <td class="c-lvl"><span class="lvl" style="--c:${b.c}">${b.name}</span></td>
         <td class="c-conf"><span class="conf ${r.confidence}"><i></i>${r.confidence}</span></td>
-        <td class="def">${r.definition ? esc(r.definition) + `<span class="src">${SRC[r.definition_source] || ''}</span>` : ''}</td>
-        <td class="c-ev"><details class="ev"><summary>why ${gname(r.g)}?</summary><div class="evbox">${evidence(r)}</div></details></td></tr>`;
+        <td class="def">${r.definition ? esc(r.definition) + (SRC[r.definition_source] ? `<span class="src" title="Definition from ${SRC[r.definition_source]}">· ${SRC[r.definition_source]}</span>` : '') : ''}</td>
+        <td class="c-ev">${ev}</td></tr>`;
     }).join('');
     $('more').hidden = shown >= view.length;
     $('more').textContent = `Show more (${(view.length - shown).toLocaleString()} left)`;
@@ -410,7 +470,7 @@
   let tt; function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 1800); }
 
   // ---- load ----
-  setup();
+  setup(); legend(); setupTips();
   fetch('science_vocab_by_grade.csv').then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).then(text => {
     const rows = parseCSV(text.replace(/^﻿/, '')); COLS = rows.shift();
     DATA = rows.filter(r => r.length >= COLS.length - 1 && r[0]).map(r => {
@@ -418,6 +478,7 @@
       o.g = Math.min(13, +o.grade_estimate || 0); o.lc = o.term.toLowerCase(); return o;
     });
     $('version').textContent = `${DATA.length.toLocaleString()} words loaded.`;
+    $('total').textContent = DATA.length.toLocaleString();
     fromHash(); syncControls(); update();
   }).catch(e => { $('rows').innerHTML = `<tr><td colspan="6" class="empty">Could not load the word list (${esc(String(e.message || e))}). <a href="science_vocab_by_grade.csv">Download the CSV directly</a>.</td></tr>`; });
   addEventListener('hashchange', () => { fromHash(); syncControls(); update(); });

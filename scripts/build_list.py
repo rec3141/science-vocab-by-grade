@@ -30,6 +30,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import (CACHE, DATA, VOCAB, band_of, clean_term, median_floor,  # noqa: E402
                     parse_grade_cell, read_tsv, us_variants)
 import norms  # noqa: E402
+import wordnet  # noqa: E402
 
 # ---------------------------------------------------------------- registry
 # dir under cache/ (or data/)  ->  (column name, group)
@@ -77,12 +78,41 @@ MARZANO_MID = {(0, 2): 1, (3, 5): 4, (6, 8): 7, (9, 12): 10}
 TEXTBOOK_LEVEL = {'ck12': None, 'openstax': 13}   # ck12 uses the file's grade
 
 
+AFTER_PREP = {'of', 'and', 'or', 'among', 'for', 'in', 'to', 'the', 'from', 'by', 'with', '&'}
+
+
+PLURAL_KEEP = {'aids', 'genetics', 'epigenetics', 'electrostatics', 'scales', 'testes', 'vitals'}
+
+
+def load_exclusions():
+    """data/excluded_terms.tsv: lowercase term -> replacement ('' = leave the term out)."""
+    out = {}
+    with open(os.path.join(DATA, 'excluded_terms.tsv'), encoding='utf-8') as f:
+        rows = [line for line in f if not line.startswith('#')]
+    for r in csv.DictReader(rows, delimiter='\t'):
+        out[r['term'].strip().lower()] = (r.get('use_instead') or '').strip()
+    return out
+
+
+def load_written():
+    """data/written_definitions.tsv: our own short definitions (term -> definition)."""
+    p = os.path.join(DATA, 'written_definitions.tsv')
+    if not os.path.exists(p):
+        return {}
+    with open(p, encoding='utf-8') as f:
+        rows = [line for line in f if not line.startswith('#')]
+    return {r['term'].strip().lower(): r['definition'].strip() for r in csv.DictReader(rows, delimiter='\t')
+            if r.get('definition', '').strip()}
+
+
 def key_of(term, kup):
     """Normalise plural/inflected last word using the Kuperman lemma column."""
     t = clean_term(term)
     if not t or len(t) > 60 or not re.search(r'[A-Za-z]', t):
         return None
     parts = t.split(' ')
+    if len(parts) > 1 and parts[-2].lower() in AFTER_PREP:
+        return t                  # "laws of motion", "periodic table of elements": keep the plural
     last = parts[-1].lower()
     lem = kup.get(last, {}).get('lemma')
     regular = lem and (last in (lem + 's', lem + 'es') or
@@ -113,12 +143,21 @@ def main():
     kup = norms.load_kuperman()
     general = norms.build(lwv, kup)
     terms = {}
+    excl = load_exclusions()
+    dropped = set()
 
-    def get(t):
+    def get(t, follow=True):
         k = key_of(t, kup)
         if k is None:
             return None
-        lk = k.lower()                      # one row per term, whatever the case
+        lk = k.lower()
+        hit = next((x for x in (clean_term(t).lower(), lk) if x in excl), None) if follow else None
+        if hit is not None:
+            if not excl[hit]:
+                dropped.add(hit)
+                return None
+            return get(excl[hit], follow=False)
+                              # one row per term, whatever the case
         if lk not in terms:
             terms[lk] = Term(k)
         elif k != lk and terms[lk].term == lk:
@@ -231,10 +270,25 @@ def main():
                 if r.get('definition'):
                     t.defs.insert(0, (r['definition'], 'curated'))
 
+    # Fold leftover plurals into their singular when both are listed (balanced forces -> balanced force).
+    for lk in [k for k in terms if k not in PLURAL_KEEP]:
+        sing = next((lk[:-n] for n in (1, 2) if lk.endswith('es'[2 - n:]) and lk[:-n] in terms), None)
+        if sing is None or lk not in terms:
+            continue
+        a, b = terms.pop(lk), terms[sing]
+        for c, g in a.src.items():
+            b.add(c, g)
+        for f, v in a.flags.items():
+            b.flags.setdefault(f, v)
+        b.defs += a.defs
+        if lk in curated and sing not in curated:
+            curated[sing] = curated.pop(lk)
+
     # ------------------------------------------------------------ resolve
     cur_cols = sorted(groups['curriculum'])
     mz_cols = sorted(groups['marzano'])
     tb_cols = sorted(groups['textbook'])
+    written = load_written()
     out = []
     for k, t in terms.items():
         low = t.term.lower()
@@ -246,6 +300,7 @@ def main():
             lwv_meanings = lwv[low]
         lg = norms.lwv_grade(lwv_meanings) if lwv_meanings else None
         kg = gw['kuperman_grade'] if gw and gw['kuperman_grade'] != '' else None
+        kaoa = gw['kuperman_aoa'] if gw and kg is not None else ''
         cur_vals = [t.src[c] for c in cur_cols if c in t.src]
         cur = median_floor(cur_vals)
         mz = min((t.src[c] for c in mz_cols if c in t.src), default=None)
@@ -280,8 +335,12 @@ def main():
             conf = 'medium'
         else:
             conf = 'low'
-        # definition: easiest science-sense LWV gloss, else a short licensed one
+        # definition, first found: our curated or written definition; the easiest science-sense LWV gloss; a short
+        # OpenStax glossary definition; the WordNet gloss of the science (or most common) sense
         dfn, dsrc = next(((d, s) for d, s in t.defs if s == 'curated'), ('', ''))
+        wk = next((x for x in (t.term.lower(), low) if x in written), None)
+        if not dfn and wk:
+            dfn, dsrc = written[wk], 'written'
         if lwv_meanings and not dfn:
             sci = sorted((m for m in lwv_meanings if SCI_KW.search(m[1])), key=lambda m: m[0])
             pick = sci[0] if sci else min(lwv_meanings, key=lambda m: m[0])
@@ -289,12 +348,18 @@ def main():
                 dfn, dsrc = pick[1], 'lwv'
         if not dfn:
             for d, s in t.defs:
-                if s in ('curated',) or (s.startswith('openstax') and len(d.split()) <= 15):
+                d = d.split('; ')[0]                     # first clause of the glossary entry
+                if s.startswith('openstax') and len(d.split()) <= 30:
                     dfn, dsrc = d, s
                     break
+        if not dfn:
+            wn = wordnet.lookup(t.term)
+            if wn:
+                dfn, dsrc = wn[0], 'wordnet'
         out.append(dict(term=t.term, grade_estimate=g, band=band_of(g),
                         lwv_grade='' if lg is None else lg,
-                        kuperman_grade='' if kg is None else kg,
+                        kuperman_grade='' if kg is None else kg, kuperman_aoa=kaoa,
+                        in_openstax='1' if 'openstax' in t.src else '',
                         curriculum_grade='' if cur is None else cur,
                         marzano_grade='' if mz is None else mz,
                         **{c: t.src.get(c, '') for c in cur_cols + mz_cols + tb_cols if c != 'marzano'},
@@ -306,7 +371,7 @@ def main():
                         n_primary=len(prim), method=method, confidence=conf,
                         definition=dfn, definition_source=dsrc))
     out.sort(key=lambda r: (r['grade_estimate'], r['term'].lower()))
-    cols = (['term', 'grade_estimate', 'band', 'lwv_grade', 'kuperman_grade',
+    cols = (['term', 'grade_estimate', 'band', 'lwv_grade', 'kuperman_aoa', 'kuperman_grade',
              'curriculum_grade', 'marzano_grade'] + [c for c in cur_cols] +
             [c for c in tb_cols] + ['curated_grade', 'awl_sublist', 'swl_sublist', 'lwv_science_sense',
                                     'explanation_word',
@@ -321,10 +386,11 @@ def main():
         w.writerows(out)
     for r in out:
         r['n_sources'] = r['n_primary']
-        if r['definition_source'] not in ('lwv', 'openstax', 'curated'):
+        if r['definition_source'] not in ('lwv', 'openstax', 'curated', 'written', 'wordnet'):
             r['definition'] = r['definition_source'] = ''
-    public = ['term', 'grade_estimate', 'band', 'confidence', 'method', 'n_sources', 'lwv_grade', 'kuperman_grade',
-              'curriculum_grade', 'curated_grade', 'lwv_science_sense', 'explanation_word', 'definition', 'definition_source']
+    public = ['term', 'grade_estimate', 'band', 'confidence', 'method', 'n_sources', 'lwv_grade', 'kuperman_aoa',
+              'kuperman_grade', 'curriculum_grade', 'curated_grade', 'in_openstax', 'lwv_science_sense',
+              'explanation_word', 'definition', 'definition_source']
     path = os.path.join(VOCAB, 'science_vocab_by_grade.csv')
     with open(path, 'w', newline='', encoding='utf-8') as f:
         w = csv.DictWriter(f, public, lineterminator='\n', extrasaction='ignore')
@@ -335,6 +401,11 @@ def main():
     print(' bands', Counter(r['band'] for r in out))
     print(' confidence', Counter(r['confidence'] for r in out))
     print(' method', Counter(r['method'] for r in out))
+    print(' definitions', Counter(r['definition_source'] or 'none' for r in out))
+    print(' excluded (data/excluded_terms.tsv):', len(dropped))
+    unused = sorted(k for k, v in excl.items() if not v and k not in dropped)
+    if unused:
+        print('  exclusions that matched nothing:', '; '.join(unused))
 
 
 def WORDS(s):

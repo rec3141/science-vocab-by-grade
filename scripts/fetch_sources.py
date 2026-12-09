@@ -11,6 +11,7 @@ import os
 import re
 import subprocess
 import sys
+import tarfile
 import time
 import urllib.request
 
@@ -41,7 +42,11 @@ SOURCES = {
                                    'concepts-biology.collection.xml')],
     'openstax_microbiology': [(OS_MICRO + 'collections/microbiology.collection.xml',
                                'microbiology.collection.xml')],
+    # Princeton WordNet 3.1 database files (definitions for terms no other open source defines)
+    'wordnet': [('https://wordnetcode.princeton.edu/wn3.1.dict.tar.gz', 'wn3.1.dict.tar.gz')],
 }
+WORDNET_FILES = [f'dict/{k}.{p}' for k in ('index', 'data') for p in ('noun', 'verb', 'adj', 'adv')] + \
+                [f'dict/{p}.exc' for p in ('noun', 'verb', 'adj', 'adv')]
 
 
 def get(url, path, force=False):
@@ -123,6 +128,16 @@ def parse(name, d):
     elif name == 'openstax_concepts_biology':
         col = j('concepts-biology.collection.xml')
         py('openstax_glossary.py', col, openstax_modules(d, OS_BIO, col), out)
+    elif name == 'wordnet':
+        with tarfile.open(j('wn3.1.dict.tar.gz')) as tf:
+            names = set(tf.getnames())
+            for m in WORDNET_FILES:
+                if m in names:      # plain data files only; extracted by name, never by archive path
+                    data = tf.extractfile(m).read()
+                    os.makedirs(j('dict'), exist_ok=True)
+                    with open(j(m), 'wb') as f:
+                        f.write(data)
+        return
     elif name == 'openstax_microbiology':
         col = j('microbiology.collection.xml')
         py('openstax_terms.py', col, openstax_modules(d, OS_MICRO, col), out)
